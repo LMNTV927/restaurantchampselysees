@@ -49,7 +49,9 @@ export default function Avis() {
       <section className="container pt-32 sm:pt-40 pb-14">
         <Reveal className="max-w-2xl">
           <p className="uppercase tracking-[0.3em] text-primary text-xs mb-4">Avis</p>
-          <h1 className="font-playfair text-4xl sm:text-5xl mb-5">Ils ont célébré chez nous</h1>
+          <h1 className="font-playfair text-4xl sm:text-5xl mb-5">
+            Ils ont célébré chez nous<span className="sr-only"> — avis clients du Prince Palace</span>
+          </h1>
           <p className="text-muted-foreground leading-relaxed">
             Anniversaires, EVJF, soirées d'entreprise ou simples dîners : quelques retours de nos
             clients sur leur passage au Prince Palace.

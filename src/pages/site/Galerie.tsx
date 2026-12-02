@@ -32,7 +32,9 @@ export default function Galerie() {
       <section className="container pt-32 sm:pt-40 pb-14">
         <Reveal className="max-w-2xl">
           <p className="uppercase tracking-[0.3em] text-primary text-xs mb-4">Galerie</p>
-          <h1 className="font-playfair text-4xl sm:text-5xl mb-5">Le lieu, les soirées, la table</h1>
+          <h1 className="font-playfair text-4xl sm:text-5xl mb-5">
+            Le lieu, les soirées, la table<span className="sr-only"> — galerie photos du Prince Palace</span>
+          </h1>
           <p className="text-muted-foreground leading-relaxed">
             Un aperçu de l'atmosphère du Prince Palace : salle feutrée, célébrations et dressages
             soignés, au cœur des Champs-Élysées.

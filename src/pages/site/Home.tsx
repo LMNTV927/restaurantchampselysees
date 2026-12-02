@@ -70,7 +70,7 @@ export default function Home() {
       >
         <div className="max-w-3xl mx-auto text-center">
           <h1 className="font-playfair text-5xl sm:text-7xl lg:text-8xl font-light tracking-[0.04em] leading-tight">
-            Prince Palace
+            Prince Palace<span className="sr-only"> — restaurant lounge aux Champs-Élysées</span>
           </h1>
           <p className="uppercase tracking-[0.5em] text-primary text-[10px] sm:text-xs mt-5 pl-[0.5em]">
             Restaurant &amp; Lounge

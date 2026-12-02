@@ -133,7 +133,7 @@ export default function SoireeRemiseDePrix() {
             Cérémonie interne
           </p>
           <h1 className="font-playfair text-4xl sm:text-5xl lg:text-6xl leading-tight mb-6">
-            Remise de prix interne : la cérémonie se juge à ceux qui n'ont rien gagné
+            Remise de prix interne : la cérémonie se juge à ceux qui n'ont rien gagné<span className="sr-only"> — soirée d'entreprise à Paris</span>
           </h1>
           <p className="text-base sm:text-lg text-foreground/80 leading-relaxed mb-8">
             Un palmarès se lit en trois minutes sur un intranet. Une soirée de remise de prix, non :

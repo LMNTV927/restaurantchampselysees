@@ -34,7 +34,7 @@ export default function Restaurant() {
         <div className="max-w-2xl">
           <p className="uppercase tracking-[0.35em] text-primary text-xs sm:text-sm mb-5">Le restaurant</p>
           <h1 className="font-playfair text-4xl sm:text-5xl lg:text-6xl leading-tight mb-6">
-            Dîner tard, bien, aux Champs-Élysées
+            Dîner tard, bien, aux Champs-Élysées<span className="sr-only"> — restaurant lounge Prince Palace</span>
           </h1>
           <p className="text-base sm:text-lg text-foreground/80 leading-relaxed mb-8">
             Une salle feutrée, une cuisine généreuse et un service qui continue quand les autres

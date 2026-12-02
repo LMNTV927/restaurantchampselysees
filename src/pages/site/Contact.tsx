@@ -33,7 +33,9 @@ export default function Contact() {
       <section className="container pt-32 sm:pt-40 pb-14">
         <Reveal className="max-w-2xl">
           <p className="uppercase tracking-[0.3em] text-primary text-xs mb-4">Contact</p>
-          <h1 className="font-playfair text-4xl sm:text-5xl mb-5">Parlons de votre venue</h1>
+          <h1 className="font-playfair text-4xl sm:text-5xl mb-5">
+            Parlons de votre venue<span className="sr-only"> — contact et devis Prince Palace</span>
+          </h1>
           <p className="text-muted-foreground leading-relaxed">
             Pour une table, appelez-nous ou réservez en ligne. Pour un groupe, une privatisation ou un
             événement d'entreprise, le devis se fait de vive voix, par WhatsApp ou par téléphone.
