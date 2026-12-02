@@ -4,6 +4,7 @@ import path from "path";
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { componentTagger } from "lovable-tagger";
+import { lastmodPlugin } from "./scripts/lastmodPlugin";
 import { MAX_PRERENDER_PAGES, PUBLIC_PAGES, PUBLIC_PAGE_PATHS } from "./src/lib/publicRoutes";
 
 const SITE_ORIGIN = "https://restaurantchampselysees.fr";
@@ -55,7 +56,7 @@ export default defineConfig(({ mode }) => ({
     host: "::",
     port: 8080,
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  plugins: [react(), mode === "development" && componentTagger(), lastmodPlugin(path.resolve(__dirname))].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
