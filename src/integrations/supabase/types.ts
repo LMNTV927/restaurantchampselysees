@@ -24,6 +24,7 @@ export type Database = {
           reservations: number | null
           total_covers: number | null
         }
+        ComputedFields: never
         Insert: {
           channel_id: string
           clicks?: number | null
@@ -61,6 +62,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -85,6 +87,7 @@ export type Database = {
           full_name: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           full_name?: string | null
@@ -122,6 +125,7 @@ export type Database = {
           utm_campaign: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           channel_id: string
           created_at?: string | null
@@ -193,6 +197,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
