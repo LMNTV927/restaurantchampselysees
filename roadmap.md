@@ -1,7 +1,9 @@
-# SEO preparation
+# Pré-rendu et indexation
 
-- [x] Migrate existing page metadata to Helmet without changing page copy.
-- [x] Remove generic description and allow booking crawlers in robots.txt.
-- [x] Apply private-page noindex without altering reservation components.
-- [x] Verify rendered metadata and private-to-public navigation.
-- [x] Deliver exact public-page metadata inventory and length warnings (23 actual routes, correcting the previous inventory count).
+- [ ] Convertir le routeur et le démarrage à un pré-rendu SSG compatible React 18 / Vite 5.
+- [ ] Pré-rendre les 33 pages publiques avec contenu, H1, images, liens et métadonnées propres.
+- [ ] Optimiser les titres (60 caractères maximum) et descriptions (140–155), sans doublons.
+- [ ] Générer le sitemap au build depuis les routes, avec lastmod Git page par page lorsqu’il est disponible.
+- [ ] Ajouter une page 404 dédiée noindex et pré-rendue.
+- [ ] Vérifier les JSON-LD, les liens internes et l’absence de modification des réservations ou du tracking.
+- [ ] Exécuter les tests, contrôler les 33 HTML et valider plusieurs pages dans le navigateur.
