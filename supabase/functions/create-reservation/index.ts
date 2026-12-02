@@ -33,6 +33,11 @@ Deno.serve(async (req) => {
     const utmCampaign = tag(body.utm_campaign);
     const utmSource = tag(body.utm_source);
     const gclid = tag(body.gclid);
+    const gbraid = tag(body.gbraid);
+    const wbraid = tag(body.wbraid);
+    const utmMedium = tag(body.utm_medium);
+    const utmTerm = tag(body.utm_term);
+    const utmContent = tag(body.utm_content);
 
     if (!/^[0-9a-f-]{36}$/i.test(channelId)) return json({ error: "Canal invalide" }, 400);
     if (name.length < 2 || name.length > 120) return json({ error: "Nom invalide" }, 400);
@@ -80,6 +85,11 @@ Deno.serve(async (req) => {
         utm_campaign: utmCampaign,
         utm_source: utmSource,
         gclid,
+        gbraid,
+        wbraid,
+        utm_medium: utmMedium,
+        utm_term: utmTerm,
+        utm_content: utmContent,
         is_duplicate: false,
         duplicate_of: null,
       })

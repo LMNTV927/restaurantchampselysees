@@ -1,0 +1,1 @@
+ALTER TABLE public.reservations ADD COLUMN IF NOT EXISTS gbraid text, ADD COLUMN IF NOT EXISTS wbraid text, ADD COLUMN IF NOT EXISTS utm_medium text, ADD COLUMN IF NOT EXISTS utm_term text, ADD COLUMN IF NOT EXISTS utm_content text;

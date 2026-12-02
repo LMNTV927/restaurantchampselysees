@@ -111,6 +111,7 @@ export type Database = {
           duplicate_of: string | null
           external_id: string | null
           followup_sent: boolean
+          gbraid: string | null
           gclid: string | null
           guests_count: number
           id: string
@@ -123,7 +124,11 @@ export type Database = {
           source: string | null
           status: string | null
           utm_campaign: string | null
+          utm_content: string | null
+          utm_medium: string | null
           utm_source: string | null
+          utm_term: string | null
+          wbraid: string | null
         }
         ComputedFields: never
         Insert: {
@@ -136,6 +141,7 @@ export type Database = {
           duplicate_of?: string | null
           external_id?: string | null
           followup_sent?: boolean
+          gbraid?: string | null
           gclid?: string | null
           guests_count?: number
           id?: string
@@ -148,7 +154,11 @@ export type Database = {
           source?: string | null
           status?: string | null
           utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
           utm_source?: string | null
+          utm_term?: string | null
+          wbraid?: string | null
         }
         Update: {
           channel_id?: string
@@ -160,6 +170,7 @@ export type Database = {
           duplicate_of?: string | null
           external_id?: string | null
           followup_sent?: boolean
+          gbraid?: string | null
           gclid?: string | null
           guests_count?: number
           id?: string
@@ -172,7 +183,11 @@ export type Database = {
           source?: string | null
           status?: string | null
           utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
           utm_source?: string | null
+          utm_term?: string | null
+          wbraid?: string | null
         }
         Relationships: [
           {

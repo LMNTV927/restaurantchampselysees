@@ -120,9 +120,7 @@ export function BookingForm({ channelId, onSuccess }: BookingFormProps) {
           customer_phone: bookingData.customerPhone,
           customer_email: bookingData.customerEmail || null,
           notes: bookingData.notes || null,
-          utm_campaign: attribution.utm_campaign,
-          utm_source: attribution.utm_source,
-          gclid: attribution.gclid,
+          ...attribution,
         },
       });
 
