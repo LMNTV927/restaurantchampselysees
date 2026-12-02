@@ -3,6 +3,7 @@ import path from "node:path";
 
 const dist = path.resolve("dist");
 const sitemap = readFileSync(path.join(dist, "sitemap.xml"), "utf8");
+if (!sitemap.includes("<lastmod>")) throw new Error("sitemap: aucun lastmod");
 const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
 const errors = [];
 
@@ -28,7 +29,7 @@ if (locations.length > 100) errors.push("sitemap: plafond de génération dépas
 
 for (const location of locations) {
   const route = new URL(location).pathname;
-  const file = path.join(dist, route === "/" ? "index.html" : `${route.slice(1)}.html`);
+  const file = path.join(dist, route === "/" ? "index.html" : `${route.slice(1)}/index.html`);
   if (!existsSync(file)) {
     errors.push(`${route}: HTML absent (${file})`);
     continue;
@@ -67,16 +68,16 @@ for (const expected of ['"@type":"Restaurant"', '"name":"Prince Palace"', '"stre
   if (!home.includes(expected)) errors.push(`accueil: JSON-LD Restaurant incomplet (${expected})`);
 }
 
-const anniversary = readFileSync(path.join(dist, "anniversaire-restaurant-paris.html"), "utf8");
+const anniversary = readFileSync(path.join(dist, "anniversaire-restaurant-paris/index.html"), "utf8");
 for (const expected of ['"@type":"Article"', '"@type":"FAQPage"']) {
   if (!anniversary.includes(expected)) errors.push(`anniversaire: données structurées absentes (${expected})`);
 }
 
-const notFound = readFileSync(path.join(dist, "404.html"), "utf8");
+const notFound = readFileSync((existsSync(path.join(dist, "404.html")) ? path.join(dist, "404.html") : path.join(dist, "404/index.html")), "utf8");
 if (!notFound.includes("Cette page est introuvable")) errors.push("404: contenu dédié absent");
 if (!notFound.includes("noindex, nofollow")) errors.push("404: noindex absent");
 
-for (const privateFile of ["dashboard.html", "login.html", "email-preview.html", "email-preview-thankyou.html"]) {
+for (const privateFile of ["dashboard.html", "login.html", "email-preview.html", "email-preview-thankyou.html", "dashboard/index.html", "login/index.html"]) {
   if (existsSync(path.join(dist, privateFile))) errors.push(`${privateFile}: route privée pré-rendue`);
 }
 

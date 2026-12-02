@@ -2,4 +2,5 @@
 
 - Manage per-page SEO through `Seo` and react-helmet-async; `vite-react-ssg` owns the single HelmetProvider and prerenders public metadata into static HTML.
 - Build public pages with `vite-react-ssg`, using the shared route catalog in `src/lib/publicRoutes.ts`; generate the sitemap from that catalog and never prerender private routes.
-- Apply private-route and unknown-route robots metadata through the head-only RouteRobots component; booking, reservation and tracking logic must remain independent of indexing policy.
+- Apply private-route and unknown-route robots metadata through the head-only RouteRobots component; booking, reservation and tracking logic must remain independent of indexing policy.- Prerender with `dirStyle: "nested"` (`dist/<route>/index.html`): Lovable hosting serves folder indexes for clean URLs but not `<route>.html`.
+- Sitemap `<lastmod>` comes from Git, falling back to `src/lib/pageLastmod.json` (refresh with `node scripts/snapshot-lastmod.mjs` after editing a page) because hosting builds lack Git history.

@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { componentTagger } from "lovable-tagger";
 import { MAX_PRERENDER_PAGES, PUBLIC_PAGES, PUBLIC_PAGE_PATHS } from "./src/lib/publicRoutes";
 
@@ -15,7 +15,14 @@ function pageLastmod(source: string): string | null {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     }).trim();
-    return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  } catch {
+    // Git history unavailable (e.g. hosting build): use the committed snapshot.
+  }
+  try {
+    const snapshot = JSON.parse(readFileSync(path.resolve(__dirname, "src/lib/pageLastmod.json"), "utf8"));
+    const value = snapshot[source];
+    return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null;
   } catch {
     return null;
   }
@@ -55,7 +62,7 @@ export default defineConfig(({ mode }) => ({
     },
   },
   ssgOptions: {
-    dirStyle: "flat",
+    dirStyle: "nested",
     concurrency: 4,
     includedRoutes: () => {
       const routes = [...PUBLIC_PAGE_PATHS, "/404"];
