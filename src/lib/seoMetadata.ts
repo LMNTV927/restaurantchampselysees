@@ -112,6 +112,10 @@ export const PAGE_METADATA: Record<string, PageMetadata> = {
     title: "Remise de prix en entreprise à Paris 8e | Prince Palace",
     description: "Réussissez une remise de prix interne : catégories, scène, moment de la remise dans le repas, formats de 60 à 500 convives. Restaurant dès 17h à Paris 8e.",
   },
+  "/soiree-remerciement-clients-paris": {
+    title: "Soirée de remerciement clients à Paris 8e | Prince Palace",
+    description: "Réussir une soirée de remerciement clients : plan de table, mot du dirigeant, conjoints, 30 à 500 invités. Restaurant événementiel Paris 8e.",
+  },
   "/restaurant": {
     title: "Restaurant lounge Champs-Élysées | Prince Palace Paris 8",
     description: "Dînez tard dans un restaurant lounge des Champs-Élysées : cuisine généreuse, ambiance feutrée et service soigné. Réservez votre table à Paris 8 en ligne.",

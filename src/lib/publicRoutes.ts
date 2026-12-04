@@ -35,6 +35,7 @@ export const PUBLIC_PAGES: PublicPageRoute[] = [
   { path: "/soiree-lancement-association-paris", source: "src/pages/site/SoireeLancementAssociation.tsx", changefreq: "monthly", priority: "0.8" },
   { path: "/diner-cohesion-multi-sites-paris", source: "src/pages/site/DinerCohesionMultiSites.tsx", changefreq: "monthly", priority: "0.8" },
   { path: "/soiree-remise-de-prix-entreprise-paris", source: "src/pages/site/SoireeRemiseDePrix.tsx", changefreq: "monthly", priority: "0.8" },
+  { path: "/soiree-remerciement-clients-paris", source: "src/pages/site/SoireeRemerciementClients.tsx", changefreq: "monthly", priority: "0.8" },
   { path: "/restaurant", source: "src/pages/site/Restaurant.tsx", changefreq: "monthly", priority: "0.8" },
   { path: "/galerie", source: "src/pages/site/Galerie.tsx", changefreq: "monthly", priority: "0.6" },
   { path: "/avis", source: "src/pages/site/Avis.tsx", changefreq: "monthly", priority: "0.6" },

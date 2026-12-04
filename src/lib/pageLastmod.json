@@ -26,6 +26,7 @@
   "src/pages/site/SoireeLancementAssociation.tsx": "2026-11-25",
   "src/pages/site/DinerCohesionMultiSites.tsx": "2026-11-27",
   "src/pages/site/SoireeRemiseDePrix.tsx": "2026-12-02",
+  "src/pages/site/SoireeRemerciementClients.tsx": "2026-12-04",
   "src/pages/site/Restaurant.tsx": "2026-12-02",
   "src/pages/site/Galerie.tsx": "2026-12-02",
   "src/pages/site/Avis.tsx": "2026-12-02",
