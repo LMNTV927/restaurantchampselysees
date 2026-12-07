@@ -37,6 +37,7 @@ import SoireeLancementAssociation from "./pages/site/SoireeLancementAssociation"
 import DinerCohesionMultiSites from "./pages/site/DinerCohesionMultiSites";
 import SoireeRemiseDePrix from "./pages/site/SoireeRemiseDePrix";
 import SoireeRemerciementClients from "./pages/site/SoireeRemerciementClients";
+import GardenPartyEntreprise from "./pages/site/GardenPartyEntreprise";
 import Restaurant from "./pages/site/Restaurant";
 import Galerie from "./pages/site/Galerie";
 import Avis from "./pages/site/Avis";
@@ -131,6 +132,7 @@ export const routes: RouteRecord[] = [
           { path: "/diner-cohesion-multi-sites-paris", element: <DinerCohesionMultiSites /> },
           { path: "/soiree-remise-de-prix-entreprise-paris", element: <SoireeRemiseDePrix /> },
           { path: "/soiree-remerciement-clients-paris", element: <SoireeRemerciementClients /> },
+          { path: "/garden-party-entreprise-paris", element: <GardenPartyEntreprise /> },
           { path: "/restaurant", element: <Restaurant /> },
           { path: "/galerie", element: <Galerie /> },
           { path: "/avis", element: <Avis /> },
