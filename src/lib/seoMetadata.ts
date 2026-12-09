@@ -120,6 +120,10 @@ export const PAGE_METADATA: Record<string, PageMetadata> = {
     title: "Garden-party d'entreprise à Paris 8e | Prince Palace",
     description: "Garden-party d'entreprise en soirée à Paris 8 : les codes de l'été sans pelouse, le calendrier de réservation et les formats de 10 à 500 invités.",
   },
+  "/fiancailles-restaurant-paris": {
+    title: "Fiançailles au restaurant à Paris 8e | Prince Palace",
+    description: "Dîner de fiançailles à Paris 8 : plan de table entre deux familles, moment des discours, déroulé de 19h à minuit et formats de 6 à 150 invités.",
+  },
   "/restaurant": {
     title: "Restaurant lounge Champs-Élysées | Prince Palace Paris 8",
     description: "Dînez tard dans un restaurant lounge des Champs-Élysées : cuisine généreuse, ambiance feutrée et service soigné. Réservez votre table à Paris 8 en ligne.",

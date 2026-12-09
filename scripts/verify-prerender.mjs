@@ -24,7 +24,7 @@ const oneMeta = (html, pattern, label, route) => {
   return decode(matches[0][1]);
 };
 
-if (locations.length !== 35) errors.push(`sitemap: ${locations.length} URL au lieu de 35`);
+if (locations.length !== 36) errors.push(`sitemap: ${locations.length} URL au lieu de 36`);
 if (locations.length > 100) errors.push("sitemap: plafond de génération dépassé");
 
 for (const location of locations) {
