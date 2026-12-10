@@ -179,7 +179,9 @@ export const buildAnalytics = (
       // canal de tracking réel d'où viennent ses réservations : slug + clics.
       const originId = dominantChannelId(bucket.channelCounts);
       const origin = originId ? channelById.get(originId) : undefined;
-       const clicks = bucket.label === MANUAL_BUCKET ? 0 : originId ? clicksMap.get(originId) || 0 : 0;
+       const isCampaign = bucket.label === GOOGLE_ADS_PMAX_LABEL || bucket.label === GOOGLE_ADS_SEARCH_LABEL;
+      // Seules les lignes Search/PMax reprennent les clics de leur lien ; une source saisie à la main n'a pas de clics propres.
+      const clicks = isCampaign && originId ? clicksMap.get(originId) || 0 : 0;
       return {
         id: `source:${key}`,
         name: bucket.label,
