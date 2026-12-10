@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { Calendar as CalendarIcon, Calendar, Clock, Users, MapPin, History, Trash2, Info } from "lucide-react";
+import { Calendar as CalendarIcon, Calendar, Clock, Users, MapPin, History, Trash2, Info, Search, X } from "lucide-react";
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
 
@@ -24,6 +24,8 @@ import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { getTodayInParis, getCurrentTimeInParis, getCurrentMonthInParis, createDateTimeInParis } from "@/lib/dateUtils";
 import { getChannelColor } from "@/lib/channelColors";
 import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
+import { matchesReservationSearch } from "@/lib/reservationSearch";
 
 type ReservationStatus = "confirmed" | "show" | "no_show" | "cancelled";
 
@@ -41,6 +43,7 @@ interface Reservation {
 export function ReservationsSection() {
   const [selectedFilter, setSelectedFilter] = useState("today");
   const [selectedPastDate, setSelectedPastDate] = useState<Date | undefined>(undefined);
+  const [searchQuery, setSearchQuery] = useState("");
   const [customerPhone, setCustomerPhone] = useState<string | null>(null);
   const { toast } = useToast();
   const { reservations: realtimeReservations, duplicates, kpis, loading, updateReservationStatus, updateReservationNotes, deleteReservation, restoreReservation, refetch } = useRealtimeReservations();
@@ -68,6 +71,7 @@ export function ReservationsSection() {
       partySize: reservation.guestsCount,
       occasion: '', // We don't have occasion in our data model yet
       notes: reservation.notes || '',
+      email: reservation.customerEmail,
       status: reservation.status,
       source: reservation.source || reservation.channelName,
       utmCampaign: reservation.utmCampaign,
@@ -160,7 +164,18 @@ export function ReservationsSection() {
     }
   };
 
-  const reservations = getFilteredReservations();
+  const baseReservations = getFilteredReservations();
+  const isSearching = searchQuery.trim().length > 0;
+  const searchPool = selectedFilter === "past" && !selectedPastDateString && isSearching
+    ? realtimeReservations.map(mapReservation).sort((a, b) =>
+        `${a.reservationDate}${a.reservationTime}`.localeCompare(`${b.reservationDate}${b.reservationTime}`))
+    : baseReservations;
+  const reservations = isSearching
+    ? searchPool.filter((r) => matchesReservationSearch({
+        customerName: `${r.customer.firstName} ${r.customer.lastName}`,
+        phone: r.customer.phone, email: r.email, notes: r.notes,
+      }, searchQuery))
+    : baseReservations;
 
   // Calculate KPIs based on filtered reservations
   const getFilteredKPIs = () => {
@@ -169,7 +184,7 @@ export function ReservationsSection() {
         ? currentMonthPastReservations
         : selectedFilter === "past" && selectedPastDateString
           ? allPastReservations
-          : reservations
+          : baseReservations
     ).filter((r) => r.status !== "cancelled");
     const totalReservations = reservationsForTotals.length;
     const totalCovers = reservationsForTotals.reduce((sum, r) => sum + r.partySize, 0);
@@ -190,7 +205,12 @@ export function ReservationsSection() {
   // Réinitialiser le jour sélectionné lorsqu'on change de filtre
   useEffect(() => {
     setSelectedPastDate(undefined);
+    setSearchQuery("");
   }, [selectedFilter]);
+
+  useEffect(() => {
+    setSearchQuery("");
+  }, [selectedPastDateString]);
 
   const handleUpdateReservationStatus = async (reservationId: string, newStatus: ReservationStatus) => {
     try {
@@ -478,7 +498,29 @@ export function ReservationsSection() {
           </div>
           
           <div className="p-6 space-y-4">
-            {selectedFilter === "past" && !selectedPastDate ? (
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-primary" />
+              <Input
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={selectedFilter === "past" && !selectedPastDate
+                  ? "Rechercher sur toutes les dates (nom, téléphone, e-mail, commentaire)"
+                  : "Rechercher dans cette liste (nom, téléphone, e-mail, commentaire)"}
+                aria-label="Rechercher une réservation"
+                className="pl-9 pr-9"
+              />
+              {isSearching && (
+                <button type="button" onClick={() => setSearchQuery("")} aria-label="Effacer la recherche"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+            {isSearching && reservations.length === 0 ? (
+              <div className="text-center py-8">
+                <p className="text-muted-foreground">Aucune réservation ne correspond à votre recherche</p>
+              </div>
+            ) : !isSearching && selectedFilter === "past" && !selectedPastDate ? (
               <div className="text-center py-8">
                 <p className="text-muted-foreground">Choisissez un jour pour afficher ses réservations</p>
               </div>
