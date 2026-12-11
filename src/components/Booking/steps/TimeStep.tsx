@@ -53,7 +53,7 @@ export function TimeStep({ data, onUpdate }: TimeStepProps) {
                 key={time}
                 onClick={() => handleTimeSelect(time, blocked)}
                 disabled={blocked}
-                title={blocked ? 'Indisponible le 31 décembre' : undefined}
+                title={blocked ? 'Ce créneau n\'est plus disponible le 31 décembre' : undefined}
                 className={`p-3 rounded-lg border-2 transition-all duration-200 font-medium ${
                   blocked
                     ? 'border-border bg-muted text-muted-foreground opacity-50 cursor-not-allowed'
@@ -69,7 +69,7 @@ export function TimeStep({ data, onUpdate }: TimeStepProps) {
                 whileTap={blocked ? undefined : { scale: 0.98 }}
               >
                 {time}
-                {blocked && <span className="block text-[10px] mt-0.5">Indisponible</span>}
+                {blocked && <span className="block text-[10px] mt-0.5">Plus disponible</span>}
               </motion.button>
             );
           })}
@@ -82,7 +82,7 @@ export function TimeStep({ data, onUpdate }: TimeStepProps) {
           style={{ borderColor: '#F4B183', backgroundColor: 'rgba(244, 177, 131, 0.1)' }}
         >
           <p className="text-sm text-foreground">
-            🎉 <strong>Réveillon du 31 décembre</strong> — le créneau 22h30 en Restauration n'est pas disponible ce soir-là.
+            🎉 <strong>Réveillon du 31 décembre</strong> — le créneau 22h30 en Restauration n'est plus disponible ce soir-là.
             Pour le Club, les réservations sont acceptées à partir de <strong>30 personnes minimum</strong>.
           </p>
         </div>

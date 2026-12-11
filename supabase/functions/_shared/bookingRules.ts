@@ -42,7 +42,7 @@ export function validateBookingRules(dateStr: string, time: string, guests: numb
   const category = getSlotCategory(time, dayType);
 
   if (category === "restaurant" && time === NYE_BLOCKED_RESTAURANT_SLOT) {
-    return "Le créneau 22h30 n'est pas disponible le 31 décembre.";
+    return "Le créneau 22h30 n'est plus disponible le 31 décembre.";
   }
 
   if (category === "club" && guests < NYE_CLUB_MIN_GUESTS) {

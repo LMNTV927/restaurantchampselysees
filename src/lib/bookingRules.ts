@@ -28,7 +28,7 @@ export function getSlotCategory(time: string, dayType: DayType): 'restaurant' | 
 
 // --- Règle spéciale Réveillon du 31 décembre 2026 ---
 // Demande explicite (2026-12-11) :
-// - Restauration : le créneau 22h30 est bloqué UNIQUEMENT ce jour-là.
+// - Restauration : le créneau 22h30 n'est plus disponible UNIQUEMENT ce jour-là.
 // - Club : minimum 30 personnes, UNIQUEMENT ce jour-là.
 // Ces règles ne s'appliquent à aucune autre date.
 
