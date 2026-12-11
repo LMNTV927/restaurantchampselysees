@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { BookingData } from '../BookingForm';
+import { getDayType, getSlotCategory, isRestaurantSlotBlocked, isNewYearsEve2026 } from '@/lib/bookingRules';
 
 interface TimeStepProps {
   data: BookingData;
@@ -13,32 +14,9 @@ const allSlots = [
   '02:00', '02:30', '03:00', '03:30', '04:00', '04:30', '05:00'
 ];
 
-function getDayType(date: Date | null): 'weekday' | 'friday' | 'weekend' {
-  if (!date) return 'weekday';
-  const day = date.getDay();
-  if (day === 5) return 'friday'; // Vendredi
-  if (day === 6 || day === 0) return 'weekend'; // Samedi, Dimanche
-  return 'weekday'; // Lundi-Jeudi
-}
-
-function getSlotCategory(time: string, dayType: 'weekday' | 'friday' | 'weekend'): 'restaurant' | 'club' {
-  const [h, m] = time.split(':').map(Number);
-  const totalMin = h * 60 + m;
-  
-  if (dayType === 'weekend') {
-    // Sam/Dim: restaurant 17h-00h00, club à partir de 00h30
-    return (h >= 17) || (h === 0 && m === 0) ? 'restaurant' : 'club';
-  } else if (dayType === 'friday') {
-    // Vendredi: restaurant 17h-23h00, club à partir de 23h30
-    return h >= 17 && h <= 23 && !(h === 23 && m === 30) ? 'restaurant' : 'club';
-  } else {
-    // Semaine (Lun-Jeu): restaurant 17h-22h30, club à partir de 23h
-    return h >= 17 && h <= 22 ? 'restaurant' : 'club';
-  }
-}
-
 export function TimeStep({ data, onUpdate }: TimeStepProps) {
-  const handleTimeSelect = (time: string) => {
+  const handleTimeSelect = (time: string, blocked: boolean) => {
+    if (blocked) return;
     onUpdate({ time });
   };
 
@@ -68,27 +46,47 @@ export function TimeStep({ data, onUpdate }: TimeStepProps) {
           <span className="text-sm font-medium text-muted-foreground">Restauration</span>
         </div>
         <div className="grid grid-cols-3 gap-3">
-          {restaurantSlots.map((time) => (
-            <motion.button
-              key={time}
-              onClick={() => handleTimeSelect(time)}
-              className={`p-3 rounded-lg border-2 transition-all duration-200 font-medium ${
-                data.time === time
-                  ? 'shadow-soft text-foreground'
-                  : 'border-border bg-background text-foreground hover:opacity-80'
-              }`}
-              style={{
-                borderColor: data.time === time ? '#F4B183' : undefined,
-                backgroundColor: data.time === time ? 'rgba(244, 177, 131, 0.2)' : undefined,
-              }}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              {time}
-            </motion.button>
-          ))}
+          {restaurantSlots.map((time) => {
+            const blocked = isRestaurantSlotBlocked(data.date, time);
+            return (
+              <motion.button
+                key={time}
+                onClick={() => handleTimeSelect(time, blocked)}
+                disabled={blocked}
+                title={blocked ? 'Indisponible le 31 décembre' : undefined}
+                className={`p-3 rounded-lg border-2 transition-all duration-200 font-medium ${
+                  blocked
+                    ? 'border-border bg-muted text-muted-foreground opacity-50 cursor-not-allowed'
+                    : data.time === time
+                      ? 'shadow-soft text-foreground'
+                      : 'border-border bg-background text-foreground hover:opacity-80'
+                }`}
+                style={{
+                  borderColor: !blocked && data.time === time ? '#F4B183' : undefined,
+                  backgroundColor: !blocked && data.time === time ? 'rgba(244, 177, 131, 0.2)' : undefined,
+                }}
+                whileHover={blocked ? undefined : { scale: 1.02 }}
+                whileTap={blocked ? undefined : { scale: 0.98 }}
+              >
+                {time}
+                {blocked && <span className="block text-[10px] mt-0.5">Indisponible</span>}
+              </motion.button>
+            );
+          })}
         </div>
       </div>
+
+      {isNewYearsEve2026(data.date) && (
+        <div
+          className="mb-6 p-3 rounded-lg border-2 text-left"
+          style={{ borderColor: '#F4B183', backgroundColor: 'rgba(244, 177, 131, 0.1)' }}
+        >
+          <p className="text-sm text-foreground">
+            🎉 <strong>Réveillon du 31 décembre</strong> — le créneau 22h30 en Restauration n'est pas disponible ce soir-là.
+            Pour le Club, les réservations sont acceptées à partir de <strong>30 personnes minimum</strong>.
+          </p>
+        </div>
+      )}
 
       {/* Club */}
       <div>
@@ -100,7 +98,7 @@ export function TimeStep({ data, onUpdate }: TimeStepProps) {
           {clubSlots.map((time) => (
             <motion.button
               key={time}
-              onClick={() => handleTimeSelect(time)}
+              onClick={() => handleTimeSelect(time, false)}
               className={`p-3 rounded-lg border-2 transition-all duration-200 font-medium ${
                 data.time === time
                   ? 'shadow-soft text-foreground'

@@ -1,7 +1,9 @@
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Minus, Plus, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { BookingData } from '../BookingForm';
+import { getMinGuestsForBooking, isNewYearsEve2026, isClubSelection } from '@/lib/bookingRules';
 
 interface GuestsStepProps {
   data: BookingData;
@@ -9,8 +11,20 @@ interface GuestsStepProps {
 }
 
 export function GuestsStep({ data, onUpdate }: GuestsStepProps) {
+  const minGuests = getMinGuestsForBooking(data.date, data.time);
+  const isNyeClub = isNewYearsEve2026(data.date) && isClubSelection(data.date, data.time);
+
+  // Si la sélection impose un minimum (ex: Club le 31/12 -> 30 pers.) et que le
+  // compteur actuel est en-dessous, on le remonte automatiquement.
+  useEffect(() => {
+    if (data.guestsCount < minGuests) {
+      onUpdate({ guestsCount: minGuests });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [minGuests]);
+
   const handleGuestsChange = (change: number) => {
-    const newCount = Math.max(1, data.guestsCount + change);
+    const newCount = Math.max(minGuests, data.guestsCount + change);
     onUpdate({ guestsCount: newCount });
   };
 
@@ -28,7 +42,7 @@ export function GuestsStep({ data, onUpdate }: GuestsStepProps) {
           variant="outline"
           size="icon"
           onClick={() => handleGuestsChange(-1)}
-          disabled={data.guestsCount <= 1}
+          disabled={data.guestsCount <= minGuests}
           className="h-12 w-12 rounded-full"
         >
           <Minus className="h-5 w-5" />
@@ -62,7 +76,13 @@ export function GuestsStep({ data, onUpdate }: GuestsStepProps) {
         {data.guestsCount === 1 ? '1 personne' : `${data.guestsCount} personnes`}
       </p>
       
-      {data.guestsCount >= 10 && (
+      {isNyeClub && (
+        <p className="mt-2 text-sm text-primary">
+          🎉 Le 31 décembre, les réservations Club nécessitent un minimum de 30 personnes.
+        </p>
+      )}
+
+      {!isNyeClub && data.guestsCount >= 10 && (
         <p className="mt-2 text-sm text-primary">
           Pour les groupes de 10 personnes et plus, une personne vous contactera pour finaliser les détails de votre réservation.
         </p>
