@@ -124,6 +124,10 @@ export const PAGE_METADATA: Record<string, PageMetadata> = {
     title: "Fiançailles au restaurant à Paris 8e | Prince Palace",
     description: "Dîner de fiançailles à Paris 8 : plan de table entre deux familles, moment des discours, déroulé de 19h à minuit et formats de 6 à 150 invités.",
   },
+  "/anniversaire-entreprise-restaurant-paris": {
+    title: "Anniversaire d'entreprise à Paris 8 | Prince Palace",
+    description: "Fêter les 5, 10 ou 20 ans de votre société à Paris 8 : frise chronologique, anciens salariés, photo par promotion et déroulé de 18h30 à minuit.",
+  },
   "/restaurant": {
     title: "Restaurant lounge Champs-Élysées | Prince Palace Paris 8",
     description: "Dînez tard dans un restaurant lounge des Champs-Élysées : cuisine généreuse, ambiance feutrée et service soigné. Réservez votre table à Paris 8 en ligne.",

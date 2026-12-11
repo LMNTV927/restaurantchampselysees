@@ -39,6 +39,7 @@ import SoireeRemiseDePrix from "./pages/site/SoireeRemiseDePrix";
 import SoireeRemerciementClients from "./pages/site/SoireeRemerciementClients";
 import GardenPartyEntreprise from "./pages/site/GardenPartyEntreprise";
 import FiancaillesRestaurant from "./pages/site/FiancaillesRestaurant";
+import AnniversaireEntreprise from "./pages/site/AnniversaireEntreprise";
 import Restaurant from "./pages/site/Restaurant";
 import Galerie from "./pages/site/Galerie";
 import Avis from "./pages/site/Avis";
@@ -135,6 +136,7 @@ export const routes: RouteRecord[] = [
           { path: "/soiree-remerciement-clients-paris", element: <SoireeRemerciementClients /> },
           { path: "/garden-party-entreprise-paris", element: <GardenPartyEntreprise /> },
           { path: "/fiancailles-restaurant-paris", element: <FiancaillesRestaurant /> },
+          { path: "/anniversaire-entreprise-restaurant-paris", element: <AnniversaireEntreprise /> },
           { path: "/restaurant", element: <Restaurant /> },
           { path: "/galerie", element: <Galerie /> },
           { path: "/avis", element: <Avis /> },
