@@ -98,7 +98,8 @@ const EmailPreviewPage = () => {
             <p style={{ fontSize: 11.5, color: '#7a7268', lineHeight: 1.7, margin: '0 0 6px', textAlign: 'center' }}>🕡 À partir de 22h, l'accès au restaurant se fait par le 59 Rue de Ponthieu.</p>
             <p style={{ fontSize: 11.5, color: '#7a7268', lineHeight: 1.7, margin: '0 0 6px', textAlign: 'center' }}>🕙 Restauration : Lundi–Mercredi 17h00–00h00 · Jeudi–Dimanche 17h00–05h00</p>
             <p style={{ fontSize: 11.5, color: '#7a7268', lineHeight: 1.7, margin: '0 0 6px', textAlign: 'center' }}>🎭 Le club ouvre à partir de 1h du matin.</p>
-            <p style={{ fontSize: 11.5, color: '#7a7268', lineHeight: 1.7, margin: 0, textAlign: 'center' }}>La réservation ne donne pas accès automatiquement à la partie club.</p>
+            <p style={{ fontSize: 11.5, color: '#7a7268', lineHeight: 1.7, margin: '0 0 6px', textAlign: 'center' }}>La réservation ne donne pas accès automatiquement à la partie club.</p>
+            <p style={{ fontSize: 10.5, color: '#7a7268', lineHeight: 1.5, fontStyle: 'italic', margin: '10px 0 0', textAlign: 'center' }}>⏱️ Passé 30 minutes de retard, le restaurant se réserve le droit de refuser la réservation.</p>
           </td></tr></tbody>
         </table>
 

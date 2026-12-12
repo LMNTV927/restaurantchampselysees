@@ -191,6 +191,7 @@ export const ReservationConfirmationEmail = ({
                 <Text style={infoText}>🕙 Restauration : Lundi–Mercredi 17h00–00h00 · Jeudi–Dimanche 17h00–05h00</Text>
                 <Text style={infoText}>🎭 Le club ouvre à partir de 1h du matin.</Text>
                 <Text style={infoText}>La réservation ne donne pas accès automatiquement à la partie club.</Text>
+                <Text style={disclaimerText}>⏱️ Passé 30 minutes de retard, le restaurant se réserve le droit de refuser la réservation.</Text>
               </td></tr>
             </table>
           )}
@@ -431,6 +432,6 @@ const disclaimerText = {
   color: '#7a7268',
   lineHeight: '1.5',
   fontStyle: 'italic' as const,
-  margin: '0',
+  margin: '10px 0 0',
   textAlign: 'center' as const,
 };
