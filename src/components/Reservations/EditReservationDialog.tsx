@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { shouldLoadFormValues, assertReservationUpdated } from "@/lib/editReservationForm";
 import { Pencil, CalendarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -92,8 +93,15 @@ export function EditReservationDialog({ reservation, onUpdated }: EditReservatio
     },
   });
 
+  const wasOpenRef = useRef(false);
+  const reservationRef = useRef(reservation);
+  reservationRef.current = reservation;
+
   useEffect(() => {
-    if (isOpen) {
+    const wasOpen = wasOpenRef.current;
+    wasOpenRef.current = isOpen;
+    if (shouldLoadFormValues(wasOpen, isOpen)) {
+      const reservation = reservationRef.current;
       form.reset({
         customerName: reservation.customerName,
         customerPhone: reservation.customerPhone,
@@ -105,7 +113,7 @@ export function EditReservationDialog({ reservation, onUpdated }: EditReservatio
         notes: reservation.notes || "",
       });
     }
-  }, [isOpen, reservation]);
+  }, [isOpen]);
 
   const onSubmit = async (values: FormValues) => {
     setIsSubmitting(true);
@@ -114,7 +122,7 @@ export function EditReservationDialog({ reservation, onUpdated }: EditReservatio
         timeZone: 'Europe/Paris',
       });
 
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('reservations')
         .update({
           customer_name: values.customerName,
@@ -127,9 +135,11 @@ export function EditReservationDialog({ reservation, onUpdated }: EditReservatio
           notes: values.notes || null,
           dedupe_ignored: true,
         })
-        .eq('id', reservation.id);
+        .eq('id', reservation.id)
+        .select('id');
 
       if (error) throw error;
+      assertReservationUpdated(data);
 
       toast({
         title: "Réservation modifiée",
