@@ -128,6 +128,10 @@ export const PAGE_METADATA: Record<string, PageMetadata> = {
     title: "Anniversaire d'entreprise à Paris 8 | Prince Palace",
     description: "Fêter les 5, 10 ou 20 ans de votre société à Paris 8 : frise chronologique, anciens salariés, photo par promotion et déroulé de 18h30 à minuit.",
   },
+  "/soiree-cse-restaurant-paris": {
+    title: "Soirée CSE restaurant Paris 8 | Prince Palace",
+    description: "Soirée du comité social et économique à Paris 8 : budget ASC, devis établi au nom du CSE, inscriptions des salariés et formats de 20 à 500 personnes.",
+  },
   "/restaurant": {
     title: "Restaurant lounge Champs-Élysées | Prince Palace Paris 8",
     description: "Dînez tard dans un restaurant lounge des Champs-Élysées : cuisine généreuse, ambiance feutrée et service soigné. Réservez votre table à Paris 8 en ligne.",
