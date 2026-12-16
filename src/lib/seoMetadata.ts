@@ -132,6 +132,10 @@ export const PAGE_METADATA: Record<string, PageMetadata> = {
     title: "Soirée CSE restaurant Paris 8 | Prince Palace",
     description: "Soirée du comité social et économique à Paris 8 : budget ASC, devis établi au nom du CSE, inscriptions des salariés et formats de 20 à 500 personnes.",
   },
+  "/soiree-club-sportif-paris": {
+    title: "Soirée fin de saison club sportif Paris 8 | Prince Palace",
+    description: "Soirée de fin de saison d'un club sportif à Paris 8 : tarif licenciés et familles, remise des récompenses, bénévoles et formats de 20 à 500 personnes.",
+  },
   "/restaurant": {
     title: "Restaurant lounge Champs-Élysées | Prince Palace Paris 8",
     description: "Dînez tard dans un restaurant lounge des Champs-Élysées : cuisine généreuse, ambiance feutrée et service soigné. Réservez votre table à Paris 8 en ligne.",
