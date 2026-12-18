@@ -136,6 +136,10 @@ export const PAGE_METADATA: Record<string, PageMetadata> = {
     title: "Soirée fin de saison club sportif Paris 8 | Prince Palace",
     description: "Soirée de fin de saison d'un club sportif à Paris 8 : tarif licenciés et familles, remise des récompenses, bénévoles et formats de 20 à 500 personnes.",
   },
+  "/inauguration-locaux-entreprise-paris": {
+    title: "Inauguration de locaux à Paris 8e | Prince Palace",
+    description: "Inauguration de nouveaux locaux puis dîner au restaurant à Paris 8 : visite sur place, bascule vers les Champs-Élysées, discours et formats de 10 à 500.",
+  },
   "/restaurant": {
     title: "Restaurant lounge Champs-Élysées | Prince Palace Paris 8",
     description: "Dînez tard dans un restaurant lounge des Champs-Élysées : cuisine généreuse, ambiance feutrée et service soigné. Réservez votre table à Paris 8 en ligne.",
