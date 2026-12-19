@@ -13,7 +13,8 @@ export default function MentionsLegales() {
       />
 
       <section className="container pt-32 sm:pt-40 pb-24 max-w-3xl">
-        <h1 className="font-playfair text-4xl sm:text-5xl mb-10">Mentions légales & CGU</h1>
+        <h1 className="font-playfair text-4xl sm:text-5xl mb-4">Mentions légales & CGU</h1>
+        <p className="text-xs text-muted-foreground mb-10">Dernière mise à jour : 19 décembre 2026.</p>
 
         <div className="space-y-8 text-sm text-muted-foreground leading-relaxed">
           <div>
@@ -47,9 +48,11 @@ export default function MentionsLegales() {
             <h2 className="font-playfair text-xl text-foreground mb-3">Réservations</h2>
             <p>
               Les réservations effectuées en ligne donnent lieu à une confirmation par e-mail et par
-              SMS. Elles peuvent être modifiées ou annulées à l'aide des liens fournis dans cette
-              confirmation. En cas de forte affluence, l'établissement se réserve la possibilité
-              d'adapter le placement des tables.
+              SMS. Lorsque les coordonnées sont fournies, un rappel peut être envoyé avant la visite
+              et un e-mail de remerciement avec demande d'avis peut suivre celle-ci. Les réservations
+              peuvent être modifiées ou annulées à l'aide des liens fournis dans la confirmation. En
+              cas de forte affluence, l'établissement se réserve la possibilité d'adapter le placement
+              des tables.
             </p>
           </div>
 
@@ -59,7 +62,7 @@ export default function MentionsLegales() {
               Lors d'une réservation, nous collectons votre nom, votre téléphone, votre e-mail, la
               date, l'heure, le nombre de convives et vos notes éventuelles, afin de gérer votre
               venue. Ces données sont conservées 3 ans, sauf les informations d'allergie, effacées
-              le lendemain de votre venue. Elles sont traitées par nos prestataires : Lovable (page
+              lors du passage quotidien prévu pour les réservations passées. Elles sont traitées par nos prestataires : Lovable (page
               de réservation), Resend (e-mails) et Twilio (SMS). Vous disposez d'un droit d'accès,
               de rectification, d'effacement, de limitation, d'opposition et de portabilité, en
               écrivant à {SITE.email}. Vous pouvez aussi déposer une réclamation auprès de la CNIL
@@ -69,8 +72,9 @@ export default function MentionsLegales() {
               Les informations d'allergie sont facultatives. Elles ne sont enregistrées qu'avec votre
               accord, donné en cochant une case lors de la réservation, et servent uniquement à
               préparer votre repas. Seule l'équipe du restaurant les consulte. Elles sont effacées
-              automatiquement le lendemain de votre venue. Vous pouvez retirer votre accord à tout
-              moment en écrivant à {SITE.email}.
+              automatiquement lors du passage quotidien prévu pour les réservations de la veille et
+              des jours précédents, y compris les réservations annulées. Vous pouvez retirer votre
+              accord à tout moment en écrivant à {SITE.email}.
             </p>
           </div>
 

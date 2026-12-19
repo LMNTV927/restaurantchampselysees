@@ -13,3 +13,10 @@
 - [x] Réorganiser Menu, Nos sites et Pages légales.
 - [x] Créer les politiques de confidentialité et de cookies et relier les mentions légales.
 - [x] Vérifier navigation ordinateur/téléphone, métadonnées, sitemap et pré-rendu.
+
+# Revue des pages légales
+- [x] Documenter rappels, demande d'avis, plateformes externes, prestataires et droits.
+- [x] Relever et documenter les cookies et stockages réellement utilisés.
+- [ ] Ajouter la médiation de la consommation après réception de ses coordonnées.
+- [ ] Trancher le titre « Mentions légales & CGU » et les durées de conservation restantes.
+- [x] Vérifier le rendu des trois pages et le contrôle de build.
