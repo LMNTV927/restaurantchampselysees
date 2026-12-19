@@ -7,13 +7,13 @@ export default function MentionsLegales() {
   return (
     <>
       <Seo
-        title="Mentions légales & CGU | Prince Palace Paris"
-        description="Mentions légales, conditions générales d'utilisation et politique de confidentialité du site du Prince Palace, Paris 8."
+        title="Mentions légales | Prince Palace Paris"
+        description="Mentions légales du Prince Palace, Paris 8 : éditeur, hébergeur, réservations, données personnelles et liens vers les politiques de confidentialité et de cookies."
         path="/mentions-legales"
       />
 
       <section className="container pt-32 sm:pt-40 pb-24 max-w-3xl">
-        <h1 className="font-playfair text-4xl sm:text-5xl mb-4">Mentions légales & CGU</h1>
+        <h1 className="font-playfair text-4xl sm:text-5xl mb-4">Mentions légales</h1>
         <p className="text-xs text-muted-foreground mb-10">Dernière mise à jour : 19 décembre 2026.</p>
 
         <div className="space-y-8 text-sm text-muted-foreground leading-relaxed">
@@ -61,7 +61,8 @@ export default function MentionsLegales() {
             <p>
               Lors d'une réservation, nous collectons votre nom, votre téléphone, votre e-mail, la
               date, l'heure, le nombre de convives et vos notes éventuelles, afin de gérer votre
-              venue. Ces données sont conservées 3 ans, sauf les informations d'allergie, effacées
+              venue. Ces données sont conservées 3 ans, puis l'équipe du restaurant procède
+              régulièrement à la suppression manuelle des anciennes réservations, sauf les informations d'allergie, effacées
               lors du passage quotidien prévu pour les réservations passées. Elles sont traitées par nos prestataires : Lovable (page
               de réservation), Resend (e-mails) et Twilio (SMS). Vous disposez d'un droit d'accès,
               de rectification, d'effacement, de limitation, d'opposition et de portabilité, en

@@ -19,5 +19,6 @@
 - [x] Relever et documenter les cookies et stockages réellement utilisés.
 - [ ] Ajouter la médiation de la consommation après réception de ses coordonnées.
 - [x] Préciser la conservation des e-mails de contact et candidatures : 1 an.
-- [ ] Trancher le titre « Mentions légales & CGU » et la procédure de suppression des réservations après 3 ans.
+- [x] Simplifier le titre en « Mentions légales » et harmoniser les métadonnées.
+- [x] Préciser la suppression manuelle régulière par l’équipe des réservations après 3 ans, sans ajouter d’automatisation.
 - [x] Vérifier le rendu des trois pages et le contrôle de build.

@@ -169,7 +169,7 @@ export const PAGE_METADATA: Record<string, PageMetadata> = {
     description: "Cookies nécessaires, CookieYes, Google Ads et statistiques de visites : découvrez leur fonctionnement et la gestion de vos choix au Prince Palace à Paris.",
   },
   "/mentions-legales": {
-    title: "Mentions légales & CGU | Prince Palace Paris",
-    description: "Mentions légales, conditions générales d'utilisation et politique de confidentialité du site du Prince Palace, Paris 8. Informations légales du restaurant.",
+    title: "Mentions légales | Prince Palace Paris",
+    description: "Mentions légales du Prince Palace, Paris 8 : éditeur, hébergeur, réservations, données personnelles et liens vers les politiques de confidentialité et de cookies.",
   },
 };
