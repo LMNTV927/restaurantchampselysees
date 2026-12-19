@@ -13,9 +13,11 @@ const PRIVATE_PATHS = [
 ];
 
 describe("routes publiques pré-rendues", () => {
-  it("contient les 33 pages publiques sans doublon", () => {
-    expect(PUBLIC_PAGES).toHaveLength(33);
-    expect(new Set(PUBLIC_PAGE_PATHS).size).toBe(33);
+  it("contient les 42 pages publiques, dont les deux politiques, sans doublon", () => {
+    expect(PUBLIC_PAGES).toHaveLength(42);
+    expect(new Set(PUBLIC_PAGE_PATHS).size).toBe(42);
+    expect(PUBLIC_PAGE_PATHS).toContain("/politique-de-confidentialite");
+    expect(PUBLIC_PAGE_PATHS).toContain("/politique-de-cookies");
     expect(PUBLIC_PAGES.length).toBeLessThanOrEqual(MAX_PRERENDER_PAGES);
   });
 

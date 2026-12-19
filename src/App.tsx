@@ -48,6 +48,8 @@ import Galerie from "./pages/site/Galerie";
 import Avis from "./pages/site/Avis";
 import Faq from "./pages/site/Faq";
 import Contact from "./pages/site/Contact";
+import PolitiqueConfidentialite from "./pages/site/PolitiqueConfidentialite";
+import PolitiqueCookies from "./pages/site/PolitiqueCookies";
 import MentionsLegales from "./pages/site/MentionsLegales";
 import NotFound from "./pages/NotFound";
 
@@ -149,6 +151,8 @@ export const routes: RouteRecord[] = [
           { path: "/faq", element: <Faq /> },
           { path: "/contact", element: <Contact /> },
           { path: "/mentions-legales", element: <MentionsLegales /> },
+          { path: "/politique-de-confidentialite", element: <PolitiqueConfidentialite /> },
+          { path: "/politique-de-cookies", element: <PolitiqueCookies /> },
         ],
       },
       { path: "/dashboard", element: withSuspense(<ProtectedRoute><Index /></ProtectedRoute>) },

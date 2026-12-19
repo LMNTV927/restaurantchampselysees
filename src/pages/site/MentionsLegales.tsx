@@ -1,5 +1,7 @@
 import { Seo } from "@/components/Site/Seo";
 import { SITE } from "@/lib/siteConfig";
+import { Link } from "react-router-dom";
+import { LegalAnalytics } from "@/components/Site/LegalAnalytics";
 
 export default function MentionsLegales() {
   return (
@@ -75,11 +77,23 @@ export default function MentionsLegales() {
           <div>
             <h2 className="font-playfair text-xl text-foreground mb-3">Cookies et mesure d'audience</h2>
             <p>
-              Ce site utilise des cookies nécessaires à son fonctionnement et, avec votre accord,
-              des cookies de mesure d'audience et de publicité (Google). Vous pouvez modifier votre
-              choix à tout moment avec le bouton cookies en bas à gauche de l'écran.
+              Notre hébergeur dépose un cookie strictement nécessaire pour garantir que les pages
+              chargées proviennent de la même version du site. Il ne contient aucune information
+              vous concernant et expire dans un délai maximal de 7 jours. CookieYes mémorise vos
+              préférences et transmet votre choix à Google Consent Mode pour les cookies facultatifs.
+              Vous pouvez rouvrir la bannière avec le bouton « Préférences de consentement » en bas
+              à gauche du site publié.
+            </p>
+            <p className="mt-3">
+              Les données de réservation, les destinataires et vos droits sont détaillés dans notre{" "}
+              <Link to="/politique-de-confidentialite" className="text-primary underline">politique de confidentialité</Link>.
+              Les cookies publicitaires et les paramètres d'attribution conservés dans le navigateur
+              sont décrits dans notre{" "}
+              <Link to="/politique-de-cookies" className="text-primary underline">politique de cookies</Link>.
             </p>
           </div>
+
+          <LegalAnalytics />
 
           <div>
             <h2 className="font-playfair text-xl text-foreground mb-3">Responsabilité</h2>

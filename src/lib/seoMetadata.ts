@@ -160,6 +160,14 @@ export const PAGE_METADATA: Record<string, PageMetadata> = {
     title: "Contact & devis événementiel | Prince Palace Paris 8",
     description: "Contactez le Prince Palace, 76 Avenue des Champs-Élysées, Paris 8 : téléphone, e-mail et demande de devis événementiel par WhatsApp. Devis sur mesure.",
   },
+  "/politique-de-confidentialite": {
+    title: "Politique de confidentialité | Prince Palace Paris",
+    description: "Données de réservation, allergies, destinataires, conservation et droits des clients : consultez la politique de confidentialité du Prince Palace à Paris.",
+  },
+  "/politique-de-cookies": {
+    title: "Politique de cookies | Prince Palace Paris",
+    description: "Cookies nécessaires, CookieYes, Google Ads et statistiques de visites : découvrez leur fonctionnement et la gestion de vos choix au Prince Palace à Paris.",
+  },
   "/mentions-legales": {
     title: "Mentions légales & CGU | Prince Palace Paris",
     description: "Mentions légales, conditions générales d'utilisation et politique de confidentialité du site du Prince Palace, Paris 8. Informations légales du restaurant.",

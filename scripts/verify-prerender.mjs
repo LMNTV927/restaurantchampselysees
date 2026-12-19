@@ -24,7 +24,12 @@ const oneMeta = (html, pattern, label, route) => {
   return decode(matches[0][1]);
 };
 
-if (locations.length !== 40) errors.push(`sitemap: ${locations.length} URL au lieu de 40`);
+const catalog = readFileSync("src/lib/publicRoutes.ts", "utf8");
+const expectedPaths = [...catalog.matchAll(/\{ path: "([^"]+)", source:/g)].map((match) => match[1]);
+if (locations.length !== expectedPaths.length) errors.push(`sitemap: ${locations.length} URL au lieu de ${expectedPaths.length}`);
+if (JSON.stringify(locations.map((location) => new URL(location).pathname).sort()) !== JSON.stringify([...expectedPaths].sort())) {
+  errors.push("sitemap: les URL ne correspondent pas au catalogue public");
+}
 if (locations.length > 100) errors.push("sitemap: plafond de génération dépassé");
 
 for (const location of locations) {

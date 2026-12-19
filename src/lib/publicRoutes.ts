@@ -47,6 +47,8 @@ export const PUBLIC_PAGES: PublicPageRoute[] = [
   { path: "/avis", source: "src/pages/site/Avis.tsx", changefreq: "monthly", priority: "0.6" },
   { path: "/faq", source: "src/pages/site/Faq.tsx", changefreq: "monthly", priority: "0.6" },
   { path: "/contact", source: "src/pages/site/Contact.tsx", changefreq: "monthly", priority: "0.7" },
+  { path: "/politique-de-confidentialite", source: "src/pages/site/PolitiqueConfidentialite.tsx", changefreq: "yearly", priority: "0.2" },
+  { path: "/politique-de-cookies", source: "src/pages/site/PolitiqueCookies.tsx", changefreq: "yearly", priority: "0.2" },
   { path: "/mentions-legales", source: "src/pages/site/MentionsLegales.tsx", changefreq: "yearly", priority: "0.2" },
 ];
 

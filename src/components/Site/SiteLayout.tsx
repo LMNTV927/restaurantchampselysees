@@ -137,7 +137,7 @@ export function SiteLayout() {
       </main>
 
       <footer style={{ background: "hsl(var(--gold-deep))", color: "hsl(var(--on-gold))" }}>
-        <div className="container py-14 grid gap-10 md:grid-cols-3">
+        <div className="container py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           <div>
             <h2 className="display text-xl mb-4">Nous rejoindre</h2>
             <p className="text-sm opacity-90 leading-relaxed mb-3">
@@ -150,12 +150,24 @@ export function SiteLayout() {
 
           <div>
             <h2 className="display text-xl mb-4">Nos sites</h2>
+            <ul className="space-y-2 text-sm opacity-90 break-words">
+              {[
+                { href: SITE.restaurantSite, label: "princepalace.fr" },
+                { href: "https://chicha-champs-élysees.fr", label: "chicha-champs-élysees.fr" },
+                { href: "https://club-champselysees.fr/", label: "club-champselysees.fr" },
+              ].map((site) => (
+                <li key={site.href}>
+                  <a href={site.href} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                    {site.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="display text-xl mb-4">Menu</h2>
             <ul className="space-y-2 text-sm opacity-90">
-              <li>
-                <a href={SITE.restaurantSite} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                  princepalace.fr — la carte
-                </a>
-              </li>
               {NAV.map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className="hover:underline">
@@ -191,7 +203,16 @@ export function SiteLayout() {
             </ul>
           </div>
 
-          <div className="md:text-right">
+          <div>
+            <h2 className="display text-xl mb-4">Pages légales</h2>
+            <ul className="space-y-2 text-sm opacity-90">
+              <li><Link to="/mentions-legales" className="hover:underline">Mentions légales</Link></li>
+              <li><Link to="/politique-de-confidentialite" className="hover:underline">Politique de confidentialité</Link></li>
+              <li><Link to="/politique-de-cookies" className="hover:underline">Politique de cookies</Link></li>
+            </ul>
+          </div>
+
+          <div className="lg:text-right min-w-0">
             <p className="display text-xl mb-4">Prince Palace</p>
             <address className="not-italic text-sm opacity-90 space-y-1 leading-relaxed">
               <p>{SITE.addressPrimary}</p>
@@ -207,7 +228,7 @@ export function SiteLayout() {
                 </a>
               </p>
             </address>
-            <div className="flex gap-4 mt-4 md:justify-end">
+            <div className="flex gap-4 mt-4 lg:justify-end">
               <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram Prince Palace">
                 <Instagram className="h-5 w-5" />
               </a>
@@ -221,9 +242,6 @@ export function SiteLayout() {
         <div style={{ borderTop: "1px solid hsl(var(--on-gold) / 0.25)" }}>
           <div className="container py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs opacity-90">
             <p>© {new Date().getFullYear()} Prince Palace — Paris 8. Tous droits réservés.</p>
-            <Link to="/mentions-legales" className="hover:underline">
-              Mentions légales & Confidentialité
-            </Link>
           </div>
         </div>
       </footer>

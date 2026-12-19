@@ -8,3 +8,8 @@
 - [x] Vérifier les JSON-LD, les liens internes et l’absence de modification des réservations ou du tracking.
 - [x] Exécuter les 16 tests, contrôler les 33 HTML et valider les pages, la navigation, la réservation et la 404 dans le navigateur.
 - [ ] Confirmer après publication le code de statut HTTP des URL inexistantes, qui dépend de l’hébergement statique.
+
+# Pied de page et pages légales
+- [x] Réorganiser Menu, Nos sites et Pages légales.
+- [x] Créer les politiques de confidentialité et de cookies et relier les mentions légales.
+- [x] Vérifier navigation ordinateur/téléphone, métadonnées, sitemap et pré-rendu.
