@@ -1,26 +1,22 @@
-# Correction : des réservations à des heures où le restaurant est fermé
+# Activation de la sauvegarde automatique du code sur GitHub
 
-## Cause trouvée
-Personne n'a réservé à 14h par le site. Les formulaires (liens /book/…, page de modification du client, fenêtre du dashboard) refusent bien tout horaire en dehors de 17h–5h.
-Les 4 réservations hors horaires qui sont en base viennent toutes de l'import automatique de Google Agenda, avec la source « IA » :
-- 25/12 à 14:00 (réveillon de Noël), ajoutée le 13/12
-- 04/12 à 14:00
-- 02/11 à 13:33
-- 12/09 à 13:00
+## Objectif
+Créer une copie privée et automatiquement synchronisée du code du site sur GitHub, sans modifier le site, les réservations ni le tracking.
 
-L'import lit l'heure de l'événement dans l'agenda et l'enregistre telle quelle, sans contrôler les horaires d'ouverture. Si l'événement est créé dans l'agenda à 14h (souvent l'heure à laquelle quelqu'un l'a noté, ou une heure mal lue), la réservation arrive à 14h dans le dashboard. Les imports OpenTable/Yahoo/TheFork n'ont pas ce contrôle non plus.
+## Mise en place
+1. Dans les réglages du workspace, ouvrir **Git → GitHub → Add connection**, puis installer et autoriser l’application Lovable sur le compte ou l’organisation GitHub choisi. Cette autorisation doit être faite par le propriétaire du compte GitHub.
+2. Revenir au projet et ouvrir **Plus → Développeur → Git → GitHub**, puis cliquer sur **Connect** à côté de la connexion ajoutée.
+3. Laisser Lovable créer un **nouveau dépôt privé**. Un dépôt GitHub existant ne peut pas être rattaché à cette synchronisation.
+4. Vérifier que le dépôt contient bien le front-end, les fonctions du back-end et les fichiers de structure de la base.
+5. Faire une modification mineure dans Lovable et confirmer qu’un nouveau commit apparaît automatiquement sur GitHub.
 
-## Correction durable
-1. Garde dans la base : plus aucune réservation, quelle que soit sa provenance, ne peut être enregistrée ou modifiée avec un horaire hors 17h–5h. C'est la barrière qui empêche le problème de revenir, même si un nouvel import est ajouté plus tard.
-2. Imports Google Agenda, OpenTable, Yahoo et TheFork : une réservation hors horaires n'est pas perdue. Elle est enregistrée à 17h, avec une note « Heure d'origine : 14:00 – à vérifier », pour que l'équipe rappelle le client (choix à confirmer avec vous, voir la question).
-3. La réservation du 25/12 à 14:00 est passée à 17:00 avec la même note. Les 3 anciennes, déjà passées, ne changent pas.
+## Limites à connaître
+- GitHub sauvegarde le **code**, pas les réservations, les clients ni les autres données enregistrées dans la base.
+- Les secrets et clés privées restent hors du dépôt.
+- La synchronisation est bidirectionnelle : les commits poussés sur la branche synchronisée peuvent aussi modifier le projet Lovable. Il faut donc limiter l’accès au dépôt et protéger le compte GitHub avec la double authentification.
+- Pour une sauvegarde complète en cas de panne ou de piratage, conserver aussi des exports réguliers de la base via **Plus → Base de données → Gérer → Réglages → Exporter les données**.
 
-## Vérification
-- Test automatique de la règle 17h–5h (16:30 refusé, 17:00 accepté, 05:00 accepté, 05:30 refusé), et du passage d'une heure hors horaires à 17h avec la note.
-- Essai dans la base : tenter d'enregistrer une réservation à 14:00 est refusé.
-
-## Détails techniques
-- Migration : fonction `is_valid_reservation_time(text)` + trigger BEFORE INSERT/UPDATE OF reservation_time sur `reservations` qui lève une exception (trigger plutôt que CHECK pour ne pas bloquer les 3 lignes passées).
-- `_shared/reservationHours.ts` : `normalizeImportedTime(time) -> { time, note? }`, utilisé par `sync-google-calendar`, `sync-yahoo-opentable`, `ingest-opentable-email`, `manual-opentable-import`.
-- Mise à jour ponctuelle de la ligne 01c382eb (25/12).
-- Rien ne change au parcours /book/:slug ni au tracking.
+## Vérification finale
+- Le dépôt GitHub est privé et accessible au gérant.
+- Le code actuel y est présent.
+- Une modification ultérieure dans Lovable apparaît bien sur GitHub sans action manuelle.
