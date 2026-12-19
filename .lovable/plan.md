@@ -22,7 +22,7 @@ Les principaux compléments concernent la médiation de la consommation, les bas
 - Ajouter Google et CookieYes aux destinataires ou prestataires concernés, en plus de Lovable Cloud, Resend et Twilio.
 - Préciser quelles informations sont obligatoires pour réserver, lesquelles sont facultatives et les conséquences d'un champ non renseigné.
 - Ajouter les durées de conservation des e-mails de contact et des candidatures, actuellement absentes.
-- Ajouter une rubrique sur les éventuels transferts de données hors de l'Union européenne et leurs garanties, après vérification des documentation des prestataires.
+- Ajouter une rubrique sur les éventuels transferts de données hors de l'Union européenne et leurs garanties, après vérification des documentations des prestataires.
 - Ajouter le droit de définir des directives sur le sort des données après le décès et rappeler le retrait du consentement lorsque celui-ci est la base légale.
 
 ### 3. Politique de cookies
