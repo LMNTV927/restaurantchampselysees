@@ -128,6 +128,17 @@ export function ContactStep({ data, onUpdate }: ContactStepProps) {
                     Cochez cette case pour continuer, ou effacez vos allergies.
                   </p>
                 )}
+                <p className="text-xs text-muted-foreground mt-1">
+                  En savoir plus :{' '}
+                  <a
+                    href="/mentions-legales"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-foreground"
+                  >
+                    confidentialité
+                  </a>
+                </p>
               </div>
             </div>
           )}

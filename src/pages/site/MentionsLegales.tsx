@@ -17,15 +17,18 @@ export default function MentionsLegales() {
           <div>
             <h2 className="font-playfair text-xl text-foreground mb-3">Éditeur du site</h2>
             <p>
-              Prince Palace — {SITE.addressPrimary}. Téléphone : {SITE.phone}. E-mail : {SITE.email}.
+              SAS JAS (Prince Palace), société par actions simplifiée à associé unique au capital
+              de 100 000 €, immatriculée au RCS de Paris sous le numéro 535 165 849. Siège social :
+              76/78 avenue des Champs-Élysées, 75008 Paris. Directeur de la publication : Alireza
+              Ghareh Gozloo dit James Ghareh. Téléphone : {SITE.phone}. E-mail : {SITE.email}.
             </p>
           </div>
 
           <div>
             <h2 className="font-playfair text-xl text-foreground mb-3">Hébergement</h2>
             <p>
-              Le site est hébergé par un prestataire d'hébergement web dont les coordonnées peuvent
-              être communiquées sur simple demande à l'adresse e-mail ci-dessus.
+              Le site est hébergé par Lovable Labs Sweden AB, Regeringsgatan 25, 111 53 Stockholm,
+              Suède. Contact : privacy@lovable.dev.
             </p>
           </div>
 
@@ -51,10 +54,14 @@ export default function MentionsLegales() {
           <div>
             <h2 className="font-playfair text-xl text-foreground mb-3">Données personnelles</h2>
             <p>
-              Les informations collectées lors d'une réservation (nom, téléphone, e-mail) sont
-              utilisées uniquement pour la gestion de votre venue et les communications qui s'y
-              rapportent. Conformément à la réglementation en vigueur, vous disposez d'un droit
-              d'accès, de rectification et de suppression de vos données en écrivant à {SITE.email}.
+              Lors d'une réservation, nous collectons votre nom, votre téléphone, votre e-mail, la
+              date, l'heure, le nombre de convives et vos notes éventuelles, afin de gérer votre
+              venue. Ces données sont conservées 3 ans, sauf les informations d'allergie, effacées
+              le lendemain de votre venue. Elles sont traitées par nos prestataires : Lovable (page
+              de réservation), Resend (e-mails) et Twilio (SMS). Vous disposez d'un droit d'accès,
+              de rectification, d'effacement, de limitation, d'opposition et de portabilité, en
+              écrivant à {SITE.email}. Vous pouvez aussi déposer une réclamation auprès de la CNIL
+              (www.cnil.fr).
             </p>
             <p className="mt-3">
               Les informations d'allergie sont facultatives. Elles ne sont enregistrées qu'avec votre
@@ -68,9 +75,9 @@ export default function MentionsLegales() {
           <div>
             <h2 className="font-playfair text-xl text-foreground mb-3">Cookies et mesure d'audience</h2>
             <p>
-              Ce site utilise des outils de mesure d'audience et de suivi publicitaire afin
-              d'améliorer la qualité de ses services. Vous pouvez configurer votre navigateur pour
-              refuser le dépôt de ces cookies.
+              Ce site utilise des cookies nécessaires à son fonctionnement et, avec votre accord,
+              des cookies de mesure d'audience et de publicité (Google). Vous pouvez modifier votre
+              choix à tout moment avec le bouton cookies en bas à gauche de l'écran.
             </p>
           </div>
 
