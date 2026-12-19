@@ -170,6 +170,6 @@ export const PAGE_METADATA: Record<string, PageMetadata> = {
   },
   "/mentions-legales": {
     title: "Mentions légales | Prince Palace Paris",
-    description: "Mentions légales du Prince Palace, Paris 8 : éditeur, hébergeur, réservations, données personnelles et liens vers les politiques de confidentialité et de cookies.",
+    description: "Mentions légales du Prince Palace à Paris : éditeur, hébergeur, réservations et données personnelles. Voir les politiques de confidentialité et cookies.",
   },
 };

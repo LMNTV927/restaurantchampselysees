@@ -8,7 +8,7 @@ export default function MentionsLegales() {
     <>
       <Seo
         title="Mentions légales | Prince Palace Paris"
-        description="Mentions légales du Prince Palace, Paris 8 : éditeur, hébergeur, réservations, données personnelles et liens vers les politiques de confidentialité et de cookies."
+        description="Mentions légales du Prince Palace à Paris : éditeur, hébergeur, réservations et données personnelles. Voir les politiques de confidentialité et cookies."
         path="/mentions-legales"
       />
 
