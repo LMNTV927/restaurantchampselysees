@@ -56,6 +56,13 @@ export default function MentionsLegales() {
               rapportent. Conformément à la réglementation en vigueur, vous disposez d'un droit
               d'accès, de rectification et de suppression de vos données en écrivant à {SITE.email}.
             </p>
+            <p className="mt-3">
+              Les informations d'allergie sont facultatives. Elles ne sont enregistrées qu'avec votre
+              accord, donné en cochant une case lors de la réservation, et servent uniquement à
+              préparer votre repas. Seule l'équipe du restaurant les consulte. Elles sont effacées
+              automatiquement le lendemain de votre venue. Vous pouvez retirer votre accord à tout
+              moment en écrivant à {SITE.email}.
+            </p>
           </div>
 
           <div>

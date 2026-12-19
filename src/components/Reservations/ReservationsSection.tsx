@@ -71,6 +71,7 @@ export function ReservationsSection() {
       partySize: reservation.guestsCount,
       occasion: '', // We don't have occasion in our data model yet
       notes: reservation.notes || '',
+      allergies: reservation.allergies || '',
       email: reservation.customerEmail,
       status: reservation.status,
       source: reservation.source || reservation.channelName,
@@ -575,6 +576,11 @@ export function ReservationsSection() {
                         <Badge variant="outline" className="text-xs">
                           {reservation.occasion}
                         </Badge>
+                      )}
+                      {reservation.allergies && (
+                        <p className="text-xs font-semibold text-destructive">
+                          Allergies : {reservation.allergies}
+                        </p>
                       )}
                       <div className="flex items-center gap-2">
                         {reservation.notes && (

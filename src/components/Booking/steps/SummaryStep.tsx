@@ -1,6 +1,6 @@
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
-import { Calendar, Clock, Users, User, Phone, MessageSquare } from 'lucide-react';
+import { Calendar, Clock, Users, User, Phone, MessageSquare, AlertTriangle } from 'lucide-react';
 import { BookingData } from '../BookingForm';
 
 interface SummaryStepProps {
@@ -71,6 +71,16 @@ export function SummaryStep({ data }: SummaryStepProps) {
             <div>
               <p className="font-medium text-foreground">Notes</p>
               <p className="text-sm text-muted-foreground">{data.notes}</p>
+            </div>
+          </div>
+        )}
+
+        {data.allergies?.trim() && (
+          <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/30">
+            <AlertTriangle className="w-5 h-5 text-primary mt-0.5" />
+            <div>
+              <p className="font-medium text-foreground">Allergies</p>
+              <p className="text-sm text-muted-foreground">{data.allergies.trim()}</p>
             </div>
           </div>
         )}

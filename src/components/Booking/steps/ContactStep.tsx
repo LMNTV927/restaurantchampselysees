@@ -2,7 +2,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { BookingData } from '../BookingForm';
+import { Checkbox } from '@/components/ui/checkbox';
 import { phoneError, emailError } from '@/lib/contactValidation';
+import { cleanAllergies } from '@/lib/allergyConsent';
 
 interface ContactStepProps {
   data: BookingData;
@@ -12,6 +14,7 @@ interface ContactStepProps {
 export function ContactStep({ data, onUpdate }: ContactStepProps) {
   const phoneMsg = data.customerPhone.trim() ? phoneError(data.customerPhone) : null;
   const emailMsg = emailError(data.customerEmail);
+  const hasAllergies = cleanAllergies(data.allergies) !== null;
 
   return (
     <div className="space-y-6">
@@ -84,12 +87,50 @@ export function ContactStep({ data, onUpdate }: ContactStepProps) {
           </Label>
           <Textarea
             id="notes"
-            placeholder="Allergies, préférences alimentaires, occasion spéciale..."
+            placeholder="Préférences, occasion spéciale..."
             value={data.notes || ''}
             onChange={(e) => onUpdate({ notes: e.target.value })}
             className="premium-input mt-1 min-h-[80px]"
             rows={3}
           />
+        </div>
+
+        <div>
+          <Label htmlFor="allergies" className="text-sm font-medium text-foreground">
+            Allergies (optionnel)
+          </Label>
+          <Textarea
+            id="allergies"
+            placeholder="Ex. : arachides, gluten, fruits de mer..."
+            value={data.allergies || ''}
+            maxLength={500}
+            onChange={(e) => {
+              const allergies = e.target.value;
+              onUpdate(allergies.trim() ? { allergies } : { allergies, allergyConsent: false });
+            }}
+            className="premium-input mt-1 min-h-[60px]"
+            rows={2}
+          />
+          {hasAllergies && (
+            <div className="flex items-start gap-3 mt-3 text-left">
+              <Checkbox
+                id="allergy-consent"
+                checked={data.allergyConsent === true}
+                onCheckedChange={(checked) => onUpdate({ allergyConsent: checked === true })}
+                className="mt-0.5"
+              />
+              <div>
+                <Label htmlFor="allergy-consent" className="text-sm text-foreground leading-snug cursor-pointer">
+                  J'accepte que le Prince Palace utilise mes informations d'allergie pour préparer mon repas
+                </Label>
+                {!data.allergyConsent && (
+                  <p className="text-xs text-destructive mt-1">
+                    Cochez cette case pour continuer, ou effacez vos allergies.
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

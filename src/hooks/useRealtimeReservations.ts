@@ -13,6 +13,7 @@ export interface ReservationData {
   reservationTime: string;
   guestsCount: number;
   notes: string | null;
+  allergies: string | null;
   status: 'confirmed' | 'show' | 'no_show' | 'cancelled';
   channelName: string | null;
   createdAt: string;
@@ -56,6 +57,7 @@ const mapRow = (r: any): ReservationData => ({
   reservationTime: r.reservation_time,
   guestsCount: r.guests_count,
   notes: r.notes,
+  allergies: r.allergies || null,
   status: r.status as any,
   channelName: (r.channels as any)?.name || null,
   createdAt: r.created_at,
@@ -73,7 +75,7 @@ const fetchReservations = async (): Promise<ReservationsResult> => {
   const [allRes, yesterdayRes] = await Promise.all([
     fetchAllRows<any>((from, to) => supabase
       .from('reservations')
-      .select('id, customer_name, customer_phone, customer_email, reservation_date, reservation_time, guests_count, notes, status, created_at, source, external_id, utm_campaign, utm_source, is_duplicate, channels(name)')
+      .select('id, customer_name, customer_phone, customer_email, reservation_date, reservation_time, guests_count, notes, allergies, status, created_at, source, external_id, utm_campaign, utm_source, is_duplicate, channels(name)')
       .order('reservation_date', { ascending: true })
       .order('reservation_time', { ascending: true })
       .order('id', { ascending: true })

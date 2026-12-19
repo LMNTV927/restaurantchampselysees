@@ -102,6 +102,8 @@ export type Database = {
       }
       reservations: {
         Row: {
+          allergies: string | null
+          allergy_consent_at: string | null
           channel_id: string
           created_at: string | null
           customer_email: string | null
@@ -132,6 +134,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          allergies?: string | null
+          allergy_consent_at?: string | null
           channel_id: string
           created_at?: string | null
           customer_email?: string | null
@@ -161,6 +165,8 @@ export type Database = {
           wbraid?: string | null
         }
         Update: {
+          allergies?: string | null
+          allergy_consent_at?: string | null
           channel_id?: string
           created_at?: string | null
           customer_email?: string | null
@@ -247,6 +253,10 @@ export type Database = {
         Returns: undefined
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      purge_past_allergies: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
     }
     Enums: {
       app_role: "admin" | "serveur"

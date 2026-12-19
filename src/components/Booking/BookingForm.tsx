@@ -12,6 +12,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 import { isValidPhone, emailError } from '@/lib/contactValidation';
 import { getCampaignAttribution } from '@/lib/campaignTracking';
+import { cleanAllergies, isAllergyConsentValid } from '@/lib/allergyConsent';
 
 
 export interface BookingData {
@@ -22,6 +23,8 @@ export interface BookingData {
   customerPhone: string;
   customerEmail?: string;
   notes?: string;
+  allergies?: string;
+  allergyConsent?: boolean;
 }
 
 interface BookingFormProps {
@@ -49,6 +52,8 @@ export function BookingForm({ channelId, onSuccess }: BookingFormProps) {
     customerPhone: '',
     customerEmail: '',
     notes: '',
+    allergies: '',
+    allergyConsent: false,
   });
 
   const updateBookingData = (updates: Partial<BookingData>) => {
@@ -67,7 +72,8 @@ export function BookingForm({ channelId, onSuccess }: BookingFormProps) {
         return (
           bookingData.customerName.trim().length >= 2 &&
           isValidPhone(bookingData.customerPhone) &&
-          emailError(bookingData.customerEmail) === null
+          emailError(bookingData.customerEmail) === null &&
+          isAllergyConsentValid(bookingData.allergies, bookingData.allergyConsent)
         );
 
       case 4:
@@ -120,6 +126,8 @@ export function BookingForm({ channelId, onSuccess }: BookingFormProps) {
           customer_phone: bookingData.customerPhone,
           customer_email: bookingData.customerEmail || null,
           notes: bookingData.notes || null,
+          allergies: cleanAllergies(bookingData.allergies),
+          allergy_consent: cleanAllergies(bookingData.allergies) !== null && bookingData.allergyConsent === true,
           ...attribution,
         },
       });

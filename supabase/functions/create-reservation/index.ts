@@ -24,6 +24,9 @@ Deno.serve(async (req) => {
     const time = String(body.reservation_time ?? "");
     const guests = Number(body.guests_count ?? 0);
     const notes = body.notes ? cleanText(String(body.notes)).slice(0, 1000) : null;
+    const allergiesText = typeof body.allergies === "string" ? cleanText(body.allergies).slice(0, 500) : "";
+    const allergies = allergiesText.length > 0 ? allergiesText : null;
+    const allergyConsent = body.allergy_consent === true;
 
     // Attribution marketing (optionnelle) — ajout, ne remplace rien
     const tag = (v: unknown): string | null => {
@@ -46,6 +49,7 @@ Deno.serve(async (req) => {
     if (email.invalid) return json({ error: "Adresse e-mail invalide" }, 400);
     if (!isValidDate(date)) return json({ error: "Date invalide" }, 400);
     if (!isValidTime(time)) return json({ error: "Horaire invalide (17:00 – 05:00)" }, 400);
+    if (allergies && !allergyConsent) return json({ error: "Merci de cocher la case d'accord pour vos allergies" }, 400);
     if (!Number.isInteger(guests) || guests < 1 || guests > 500) return json({ error: "Nombre de convives invalide" }, 400);
 
     const ruleViolation = validateBookingRules(date, time, guests);
@@ -86,6 +90,8 @@ Deno.serve(async (req) => {
         customer_phone: phone,
         customer_email: email.value,
         notes,
+        allergies,
+        allergy_consent_at: allergies ? new Date().toISOString() : null,
         utm_campaign: utmCampaign,
         utm_source: utmSource,
         gclid,
