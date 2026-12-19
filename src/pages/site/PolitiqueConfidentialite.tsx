@@ -97,7 +97,7 @@ export default function PolitiqueConfidentialite() {
           <div>
             <h2 className="font-playfair text-xl text-foreground mb-3">Cookies, hébergement et liens externes</h2>
             <p>Notre hébergeur dépose un cookie strictement nécessaire : il garantit que les pages chargées proviennent de la même version du site. Il ne contient aucune information vous concernant et expire dans un délai maximal de 7 jours. Les cookies publicitaires, la mémorisation des choix et les informations conservées dans le navigateur sont détaillés dans la <Link to="/politique-de-cookies" className={externalLink}>politique de cookies</Link>.</p>
-            <p className="mt-3">Des liens permettent d'ouvrir WhatsApp, les réseaux sociaux ou nos autres sites. Lorsque vous les suivez, les services concernés reçoivent la visite et les informations que vous leur transmettez ; leurs propres politiques s'appliquent. Les données transmises lors d'un échange par e-mail ou d'une candidature sont utilisées pour répondre à votre demande et conservées pendant le temps nécessaire à son traitement.</p>
+            <p className="mt-3">Des liens permettent d'ouvrir WhatsApp, les réseaux sociaux ou nos autres sites. Lorsque vous les suivez, les services concernés reçoivent la visite et les informations que vous leur transmettez ; leurs propres politiques s'appliquent. Les données transmises lors d'un échange par e-mail ou d'une candidature sont utilisées pour répondre à votre demande. Les e-mails de contact et les candidatures sont conservés pendant 1 an.</p>
           </div>
 
           <div>

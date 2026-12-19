@@ -18,5 +18,6 @@
 - [x] Documenter rappels, demande d'avis, plateformes externes, prestataires et droits.
 - [x] Relever et documenter les cookies et stockages réellement utilisés.
 - [ ] Ajouter la médiation de la consommation après réception de ses coordonnées.
-- [ ] Trancher le titre « Mentions légales & CGU » et les durées de conservation restantes.
+- [x] Préciser la conservation des e-mails de contact et candidatures : 1 an.
+- [ ] Trancher le titre « Mentions légales & CGU » et la procédure de suppression des réservations après 3 ans.
 - [x] Vérifier le rendu des trois pages et le contrôle de build.
