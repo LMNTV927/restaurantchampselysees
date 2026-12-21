@@ -14,6 +14,10 @@
 - [x] Créer les politiques de confidentialité et de cookies et relier les mentions légales.
 - [x] Vérifier navigation ordinateur/téléphone, métadonnées, sitemap et pré-rendu.
 
+# Blocage du 31 décembre 2026
+- [x] Bloquer les nouvelles réservations en ligne et les déplacements clients vers le 31 décembre, sans changer le dashboard ni les autres dates.
+- [x] Vérifier le calendrier public, les refus serveur et les tests ciblés.
+
 # Revue des pages légales
 - [x] Documenter rappels, demande d'avis, plateformes externes, prestataires et droits.
 - [x] Relever et documenter les cookies et stockages réellement utilisés.

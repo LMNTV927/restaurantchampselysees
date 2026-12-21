@@ -12,6 +12,7 @@ import { DateStep } from '@/components/Booking/steps/DateStep';
 import { TimeStep } from '@/components/Booking/steps/TimeStep';
 import { GuestsStep } from '@/components/Booking/steps/GuestsStep';
 import { DISH_IMAGES, PRINCE_PALACE_LOGO } from '@/lib/dishImages';
+import { isNewYearsEve2026, NEW_YEARS_EVE_2026 } from '@/lib/bookingRules';
 
 const princePalaceLogo = PRINCE_PALACE_LOGO;
 const dishImages = DISH_IMAGES;
@@ -42,6 +43,10 @@ export default function ModifyReservationPage() {
   const [time, setTime] = useState('');
   const [guestsCount, setGuestsCount] = useState(2);
   const [notes, setNotes] = useState('');
+
+  const isMovingToClosedNewYearsEve = Boolean(
+    date && isNewYearsEve2026(date) && reservation?.reservation_date !== NEW_YEARS_EVE_2026
+  );
 
   useEffect(() => {
     const fetchReservation = async () => {
@@ -74,6 +79,14 @@ export default function ModifyReservationPage() {
 
   const handleSubmit = async () => {
     if (!reservation || !date || !time) return;
+    if (isMovingToClosedNewYearsEve) {
+      toast({
+        title: "Date indisponible",
+        description: "Les réservations du 31 décembre 2026 sont closes.",
+        variant: "destructive",
+      });
+      return;
+    }
     setSubmitting(true);
 
     try {
@@ -257,7 +270,7 @@ export default function ModifyReservationPage() {
 
             <Button
               onClick={handleSubmit}
-              disabled={!date || !time || submitting}
+              disabled={!date || !time || submitting || isMovingToClosedNewYearsEve}
               className="w-full bg-gradient-gold hover:shadow-gold text-charcoal font-semibold"
             >
               {submitting ? <><Loader2 className="w-4 h-4 animate-spin mr-2" /> Modification...</> : 'Confirmer les modifications'}

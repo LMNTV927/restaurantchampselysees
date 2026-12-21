@@ -24,29 +24,21 @@ export function getSlotCategory(time: string, dayType: DayType): "restaurant" | 
   }
 }
 
-// --- Règle spéciale Réveillon du 31 décembre 2026 ---
-// - Restauration : créneau 22:30 bloqué UNIQUEMENT ce jour-là.
-// - Club : minimum 30 personnes, UNIQUEMENT ce jour-là.
+// --- Fermeture des réservations en ligne du 31 décembre 2026 ---
+export const NEW_YEARS_EVE_2026 = "2026-12-31";
+
 export function isNewYearsEve2026(dateStr: string): boolean {
-  return dateStr === "2026-12-31";
+  return dateStr === NEW_YEARS_EVE_2026;
 }
 
-export const NYE_BLOCKED_RESTAURANT_SLOT = "22:30";
-export const NYE_CLUB_MIN_GUESTS = 30;
+export function isNewYearsEveMoveBlocked(originalDate: string, nextDate: string): boolean {
+  return nextDate !== originalDate && isNewYearsEve2026(nextDate);
+}
 
 /** Retourne un message d'erreur si la réservation viole une règle métier, sinon null. */
-export function validateBookingRules(dateStr: string, time: string, guests: number): string | null {
-  if (!isNewYearsEve2026(dateStr)) return null;
-
-  const dayType = getDayType(dateStr);
-  const category = getSlotCategory(time, dayType);
-
-  if (category === "restaurant" && time === NYE_BLOCKED_RESTAURANT_SLOT) {
-    return "Le créneau 22h30 n'est plus disponible le 31 décembre.";
-  }
-
-  if (category === "club" && guests < NYE_CLUB_MIN_GUESTS) {
-    return `Les réservations Club du 31 décembre nécessitent un minimum de ${NYE_CLUB_MIN_GUESTS} personnes.`;
+export function validateBookingRules(dateStr: string, _time: string, _guests: number): string | null {
+  if (isNewYearsEve2026(dateStr)) {
+    return "Les réservations du 31 décembre 2026 sont closes.";
   }
 
   return null;

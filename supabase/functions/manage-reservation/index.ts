@@ -1,6 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { cleanText, isValidTime, isValidDate } from "../_shared/validation.ts";
+import { isNewYearsEveMoveBlocked } from "../_shared/bookingRules.ts";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -60,6 +61,9 @@ Deno.serve(async (req) => {
       if (!isValidTime(time)) return json({ error: "Horaire invalide (17:00 – 05:00)" }, 400);
       if (!Number.isInteger(guests) || guests < 1 || guests > 500) {
         return json({ error: "Nombre de convives invalide" }, 400);
+      }
+      if (isNewYearsEveMoveBlocked(reservation.reservation_date, date)) {
+        return json({ error: "Les réservations du 31 décembre 2026 sont closes." }, 400);
       }
 
       const { error } = await supabase
