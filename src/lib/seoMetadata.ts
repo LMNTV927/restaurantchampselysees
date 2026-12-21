@@ -140,6 +140,10 @@ export const PAGE_METADATA: Record<string, PageMetadata> = {
     title: "Inauguration de locaux à Paris 8e | Prince Palace",
     description: "Inauguration de nouveaux locaux puis dîner au restaurant à Paris 8 : visite sur place, bascule vers les Champs-Élysées, discours et formats de 10 à 500.",
   },
+  "/soiree-alumni-anciens-eleves-paris": {
+    title: "Soirée alumni à Paris 8e | Retrouvailles anciens élèves",
+    description: "Soirée alumni à Paris 8 : cartons par année de promo, plan de table, no-show des inscriptions, déroulé de 19h à minuit et formats de 10 à 500 convives.",
+  },
   "/restaurant": {
     title: "Restaurant lounge Champs-Élysées | Prince Palace Paris 8",
     description: "Dînez tard dans un restaurant lounge des Champs-Élysées : cuisine généreuse, ambiance feutrée et service soigné. Réservez votre table à Paris 8 en ligne.",

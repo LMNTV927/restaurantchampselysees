@@ -42,6 +42,7 @@ export const PUBLIC_PAGES: PublicPageRoute[] = [
   { path: "/soiree-cse-restaurant-paris", source: "src/pages/site/SoireeCse.tsx", changefreq: "monthly", priority: "0.8" },
   { path: "/soiree-club-sportif-paris", source: "src/pages/site/SoireeClubSportif.tsx", changefreq: "monthly", priority: "0.8" },
   { path: "/inauguration-locaux-entreprise-paris", source: "src/pages/site/InaugurationLocaux.tsx", changefreq: "monthly", priority: "0.8" },
+  { path: "/soiree-alumni-anciens-eleves-paris", source: "src/pages/site/SoireeAlumni.tsx", changefreq: "monthly", priority: "0.8" },
   { path: "/restaurant", source: "src/pages/site/Restaurant.tsx", changefreq: "monthly", priority: "0.8" },
   { path: "/galerie", source: "src/pages/site/Galerie.tsx", changefreq: "monthly", priority: "0.6" },
   { path: "/avis", source: "src/pages/site/Avis.tsx", changefreq: "monthly", priority: "0.6" },
