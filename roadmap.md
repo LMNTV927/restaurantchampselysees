@@ -43,5 +43,5 @@
 - [x] Vérifier créations, modifications et affichage ordinateur/téléphone (modification simulée, sans envoi).
 
 # Alternative facultative du samedi
-- [x] Proposer 21h pour 21h30, 21h30 pour 22h et 22h pour 22h30, uniquement dès 6 personnes le samedi.
+- [x] Proposer seulement 21h30 pour 22h et 22h pour 22h30, uniquement dès 6 personnes le samedi ; aucun conseil à 21h30.
 - [x] Vérifier que le choix reste conservé sans clic, avec couleurs et limites inchangées, en création et modification (ordinateur/téléphone, modification simulée sans envoi).

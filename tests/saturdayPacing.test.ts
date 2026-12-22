@@ -5,13 +5,13 @@ import { bookingDateKey, saturdayEarlierAlternative } from '../src/lib/saturdayP
 
 const saturday = '2026-12-26';
 describe('groupes du samedi : conseiller sans quotas', () => {
-  for (const [selected, proposed] of [['21:30', '21:00'], ['22:00', '21:30'], ['22:30', '22:00']]) {
+  for (const [selected, proposed] of [['22:00', '21:30'], ['22:30', '22:00']]) {
     it(`propose uniquement la demi-heure précédente pour ${selected}`, () => {
       expect(saturdayEarlierAlternative(saturday, 6, selected)).toBe(proposed);
     });
   }
   it('ne propose aucun changement pour les autres heures', () => {
-    for (const time of ['17:00', '19:30', '20:00', '20:30', '21:00', '23:00', '00:30', '05:00', '']) {
+    for (const time of ['17:00', '19:30', '20:00', '20:30', '21:00', '21:30', '23:00', '00:30', '05:00', '']) {
       expect(saturdayEarlierAlternative(saturday, 6, time)).toBeUndefined();
     }
   });
