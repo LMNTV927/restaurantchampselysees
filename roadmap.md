@@ -45,3 +45,9 @@
 # Alternative facultative du samedi
 - [x] Proposer seulement 21h30 pour 22h et 22h pour 22h30, uniquement dès 6 personnes le samedi ; aucun conseil à 21h30.
 - [x] Vérifier que le choix reste conservé sans clic, avec couleurs et limites inchangées, en création et modification (ordinateur/téléphone, modification simulée sans envoi).
+
+# Assistant du dashboard avec Claude Sonnet 5.5
+- [x] Vérifier la disponibilité de Claude Sonnet 5.5 et préparer l'appel.
+- [x] Recherches en lecture seule (réservations, canaux, clients) avec calculs testés.
+- [x] Assistant qui choisit ses recherches puis répond ; écran avec indication de recherche et nouvelles suggestions (écran non vérifié en session connectée).
+- [x] Comparer ses réponses aux chiffres réels de la base (samedi 19 décembre : 134 personnes Présent, identique à la base).

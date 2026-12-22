@@ -6,3 +6,4 @@
 - Sitemap `<lastmod>` comes from Git, falling back to `src/lib/pageLastmod.json` (stamped automatically by the dev-server `lastmodPlugin` when a page file or its `seoMetadata` entry changes; always commit it) because hosting builds lack Git history.
 
 - Keep Saturday pacing rules and scoring in the pure `supabase/functions/_shared/saturdayPacing.ts` module, re-exported by the frontend, to prevent client/server drift.
+- The dashboard assistant answers only from read-only tools computed in the pure `supabase/functions/_shared/assistantStats.ts` module (called through `@lovable.dev/ai-gateway`), never from a precomputed prompt summary, so figures stay exact and testable.

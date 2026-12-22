@@ -13,16 +13,19 @@ type Message = { role: "user" | "assistant"; content: string };
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-assistant`;
 
 const SUGGESTIONS = [
-  "📊 Fais-moi un résumé des performances de cette semaine",
-  "📢 Quel canal d'acquisition a le meilleur taux de conversion ?",
-  "📅 Quels sont les jours les plus chargés ?",
-  "💡 Comment augmenter le nombre de réservations ?",
+  "👥 Combien de personnes sont réellement venues samedi dernier ?",
+  "📢 Quel canal nous apporte le plus de clients qui viennent vraiment ?",
+  "🚫 Quel est notre taux d'absence le samedi, et sur quels créneaux ?",
+  "📈 Compare ce mois-ci au mois précédent",
 ];
+
+class AssistantError extends Error {}
 
 export function AssistantSection() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [status, setStatus] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -95,8 +98,11 @@ export function AssistantSection() {
 
           try {
             const parsed = JSON.parse(jsonStr);
-            const content = parsed.choices?.[0]?.delta?.content as string | undefined;
+            if (parsed.type === "status") setStatus(parsed.label || "");
+            if (parsed.type === "error") throw new AssistantError(parsed.message);
+            const content = parsed.type === "text" ? (parsed.delta as string | undefined) : undefined;
             if (content) {
+              if (content.trim()) setStatus("");
               assistantSoFar += content;
               setMessages((prev) => {
                 const last = prev[prev.length - 1];
@@ -108,7 +114,8 @@ export function AssistantSection() {
                 return [...prev, { role: "assistant", content: assistantSoFar }];
               });
             }
-          } catch {
+          } catch (err) {
+            if (err instanceof AssistantError) throw err;
             textBuffer = line + "\n" + textBuffer;
             break;
           }
@@ -119,6 +126,7 @@ export function AssistantSection() {
       toast.error(e instanceof Error ? e.message : "Erreur de connexion à l'assistant");
     } finally {
       setIsLoading(false);
+      setStatus("");
     }
   };
 
@@ -224,7 +232,7 @@ export function AssistantSection() {
                 )}
               </motion.div>
             ))}
-            {isLoading && messages[messages.length - 1]?.role !== "assistant" && (
+            {isLoading && (status || messages[messages.length - 1]?.role !== "assistant") && (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -233,7 +241,8 @@ export function AssistantSection() {
                 <div className="w-7 h-7 rounded-lg bg-gradient-gold flex-shrink-0 flex items-center justify-center">
                   <Bot className="w-4 h-4 text-primary-foreground" />
                 </div>
-                <div className="bg-card border border-border/50 rounded-xl px-4 py-3">
+                <div className="bg-card border border-border/50 rounded-xl px-4 py-3 flex items-center gap-3" role="status">
+                  {status && <span className="text-xs text-muted-foreground">{status}</span>}
                   <div className="flex gap-1">
                     <span className="w-2 h-2 bg-muted-foreground/50 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
                     <span className="w-2 h-2 bg-muted-foreground/50 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
