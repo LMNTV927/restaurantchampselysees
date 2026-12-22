@@ -1,76 +1,63 @@
-# Étaler les arrivées des groupes le samedi (règle progressive)
+# Fluidifier les arrivées des groupes le samedi
 
-## Ce que montrent les trois derniers samedis
+## Objectif
 
-Groupes de 6 personnes et plus, hors annulations :
+Orienter les groupes vers des heures plus tôt et moins chargées, sans limiter le nombre de groupes par créneau et sans perdre de clients.
 
-```text
-Samedi 5 déc.    21h00 : 15 + 10 + 8      21h30 : 13 + 6          22h00 : 12 + 7
-Samedi 12 déc.   21h00 : 17 + 12 + 6      21h30 : 13 + 12 + 7 + 6
-Samedi 19 déc.   21h00 : 16 + 10          21h30 : 11 + 9 + 9      22h30 : 6     23h30 : 7
-```
+## Règles retenues
 
-Deux constats :
+- Uniquement le samedi, pour les groupes de **6 personnes et plus**.
+- **22h30 reste autorisé** pour la restauration. Les heures 23h, 23h30 et minuit sont retirées de la liste pour ces groupes.
+- Les créneaux Club restent ouverts, conformément à votre choix.
+- Aucune limite de groupes ou de personnes par demi-heure, aucun palier supplémentaire.
+- Une heure chargée reste réservable : le conseil ne bloque jamais.
+- Les tables de 1 à 5 personnes et les autres jours ne sont pas concernés.
 
-- Sur ces trois samedis, un seul groupe a réservé après 22h30 (7 personnes à 23h30). Interdire les heures tardives seul ne changerait donc presque rien.
-- Le vrai bouchon est à 21h et 21h30 : trois ou quatre groupes sur la même demi-heure, et entre 113 et 141 personnes réservées de 21h à 22h30 pour 100 places assises.
+## Parcours proposé au client
 
-## Proposition : trois paliers
+1. Demander la date, puis le nombre de personnes, avant le choix de l'heure.
+2. Pour un groupe le samedi, mettre en avant jusqu'à deux heures avec la mention **« Conseillé »**, parmi les heures de restauration autorisées et encore à venir.
+3. Choisir ces suggestions selon les réservations déjà enregistrées : privilégier les heures plus calmes, puis les heures plus tôt à charge comparable. Prendre en compte les demi-heures voisines pour éviter de simplement déplacer le bouchon.
+4. Accompagner les suggestions d'une phrase sobre : **« Pour une arrivée plus sereine, privilégiez ces horaires. »** Ne pas promettre une table prête sans attente.
+5. Si le client choisit une heure plus chargée, proposer une alternative en un geste : **« Pour un accueil plus fluide, nous vous conseillons plutôt 20h30. »** L'heure citée sera calculée, jamais affichée systématiquement. Le client peut conserver son choix.
+6. Garder toutes les autres heures autorisées accessibles, sans présélection forcée.
 
-Le palier 1 est mis en place maintenant. Les paliers 2 et 3 ne sont activés que si vous le demandez, après avoir observé deux ou trois samedis.
+Le conseil s'adapte automatiquement aux réservations réelles. Il repose sur un calcul explicable, sans intelligence artificielle générative ni décision arbitraire.
 
-### Palier 1 (maintenant)
+## Application et exceptions
 
-Uniquement le samedi, uniquement pour les groupes de 6 personnes et plus, uniquement pour les réservations en ligne.
-
-1. Dernier créneau à 22h30. Les créneaux 23h, 23h30 et minuit ne sont plus proposés aux groupes. Les créneaux Club (à partir de 00h30) restent ouverts.
-2. Deux groupes maximum par demi-heure. Dès que deux groupes de 6 personnes et plus sont enregistrés sur un créneau, il disparaît de la liste pour les groupes suivants. C'est cette limite, que vous avez vous-même fixée, qui règle le bouchon de 21h–21h30.
-
-Effet sur les trois derniers samedis : quatre groupes auraient été orientés vers 20h30, 22h ou 22h30 au lieu de s'ajouter à 21h ou 21h30. Aucun n'aurait été refusé.
-
-### Palier 2 (si ce n'est pas suffisant)
-
-Un groupe de 15 personnes et plus occupe seul son créneau : aucun autre groupe à la même demi-heure.
-
-### Palier 3 (si ce n'est toujours pas suffisant)
-
-Dernier créneau des groupes avancé à 22h, et limite en nombre de personnes par demi-heure, calculée sur vos 100 places assises.
-
-## Ce que voit le client
-
-- Le formulaire demande le nombre de personnes avant l'heure (Date, puis Convives, puis Heure), pour afficher les bons créneaux selon la taille du groupe. Cet ordre s'applique tous les jours.
-- Un créneau complet ou trop tardif est simplement retiré : aucune mention « indisponible » ou « complet ».
-- Les créneaux les moins chargés portent la mention « Conseillé », pour orienter les groupes vers des heures différentes.
-- Si tous les créneaux de restauration sont pris, le client voit les créneaux Club et une invitation à appeler le restaurant, pour ne pas perdre la réservation.
-- La même règle s'applique quand un client déplace sa réservation ou augmente son nombre de convives depuis son lien de modification.
-
-## Ce qui ne change pas
-
-- Les tables de 1 à 5 personnes et tous les autres jours de la semaine.
-- L'équipe garde la main : ajout et modification manuels dans le dashboard sans restriction.
-- Les réservations déjà enregistrées sont conservées, même sur un créneau désormais complet.
-- Les liens de réservation, le suivi publicitaire, les horaires, les allergies et la fermeture du 31 décembre.
-
-## À savoir
-
-- Toutes les réservations comptent dans la limite : site, OpenTable, TheFork et ajouts manuels. OpenTable et TheFork ne peuvent pas être bloqués depuis votre site : leurs groupes sont comptés, mais pas refusés.
-- C'est une règle fixe et prévisible, pas une intelligence artificielle qui décide seule : vous savez toujours pourquoi un créneau a disparu.
-- La règle étale les heures réservées ; elle ne peut pas empêcher un groupe d'arriver en retard.
+- Appliquer l'interdiction tardive aux créations en ligne et aux modifications client de date, d'heure ou de taille de groupe.
+- Conserver les réservations déjà enregistrées. Une modification de coordonnées ou de commentaire seule ne sera pas bloquée pour une ancienne réservation tardive.
+- L'équipe conserve la possibilité d'ajouter ou modifier manuellement une réservation dans le dashboard.
+- Compter les réservations actives du site, d'OpenTable, de TheFork et de l'équipe dans le conseil, en évitant les doublons. Ne pas modifier les règles de réservation des plateformes externes.
+- Ne pas changer le suivi publicitaire, les liens de réservation, les allergies ni la fermeture du 31 décembre 2026.
 
 ## Détails techniques
 
-- `src/lib/bookingRules.ts` et `supabase/functions/_shared/bookingRules.ts` : constantes regroupées (seuil 6, capacité 2 groupes par créneau, dernier créneau 22:30), de sorte que les paliers 2 et 3 ne demandent qu'un changement de valeurs ; fonctions pures `isSaturday`, `isGroupBooking`, `slotKey` (arrondi à la demi-heure inférieure, 21:45 compte pour 21:30), `getOpenSaturdayGroupSlots(existing, guests)`.
-- Nouvelle fonction backend publique `saturday-group-slots` : reçoit date et nombre de convives (validés), lit les réservations non annulées et non doublons de ce samedi, renvoie uniquement la liste des créneaux ouverts et conseillés ; aucune donnée client n'est renvoyée.
-- `create-reservation` : refuse une création qui viole la règle, avec un message invitant à choisir une autre heure.
-- `manage-reservation` : même contrôle seulement si la date, l'heure ou le nombre de convives change ; la réservation elle-même est exclue du comptage.
-- `BookingForm.tsx` : ordre des étapes Date, Convives, Heure ; l'heure choisie est effacée si elle n'est plus valable après un changement de date ou de convives.
-- `TimeStep.tsx` et `ModifyReservationPage.tsx` : filtrage des créneaux et mention « Conseillé » pour un groupe le samedi.
-- `GuestsStep.tsx` : le minimum de convives lié à l'heure (ancien réveillon Club) est retiré, la date étant fermée en ligne.
-- `AddReservationDialog.tsx` et `EditReservationDialog.tsx` : inchangés.
-- Tests : dernier créneau à 22h30, créneau retiré à deux groupes, table de 5 jamais limitée, autres jours jamais limités, Club ouvert, annulées ignorées.
-- Vérification dans le navigateur sur ordinateur et téléphone, puis appel direct du serveur pour confirmer le refus.
+### Vérification initiale
 
-## Idées optionnelles
+Relire le parcours public et le lien de modification, les règles d'horaires et la représentation des services après minuit. Confirmer comment identifier les réservations annulées et les doublons avant de définir le calcul. Vérifier la frontière restauration/Club pour que les heures Club restent bien ouvertes.
 
-- Mention dans le mail et le SMS de confirmation des groupes : « Votre table est gardée 15 minutes après l'heure réservée. »
-- Repère dans le dashboard quand un créneau du samedi compte déjà deux groupes.
+### Calcul et contrôle
+
+- Centraliser les règles : samedi, seuil de 6 convives, limite restauration à 22:30 incluse, exception Club.
+- Définir un score de charge à partir du nombre de convives et des groupes enregistrés sur chaque demi-heure et ses voisines. Ce score sert uniquement à classer les conseils, jamais à refuser une réservation.
+- Fournir au formulaire un résultat agrégé contenant uniquement les horaires conseillés, sans noms, téléphones ni détails des réservations.
+- Actualiser les recommandations lorsque la date ou le nombre de convives change, et à l'ouverture du choix d'heure. Si le conseil ne peut pas être chargé, laisser réserver aux horaires autorisés sans afficher de recommandation inventée.
+- Contrôler l'interdiction tardive côté serveur lors de la création et de la modification client ; ne pas l'appliquer aux interventions manuelles de l'équipe.
+- Adapter l'ordre des étapes et l'affichage des suggestions sans modifier le tracking.
+- Aucun changement de schéma ni tâche planifiée n'est prévu.
+
+### Tests et vérification
+
+- Samedi : 6 personnes concernées, 5 personnes non concernées.
+- 22h30 autorisé ; 23h, 23h30 et minuit interdits en restauration ; Club autorisé.
+- Autres jours inchangés.
+- Un créneau très chargé reste réservable s'il respecte l'heure limite.
+- Les recommandations évoluent avec les réservations ; annulations et doublons ne gonflent pas la charge.
+- Les modifications de coordonnées seules restent possibles sur une réservation existante tardive.
+- Vérifier le parcours sur ordinateur et téléphone, ainsi que les contrôles serveur et les ajouts manuels de l'équipe.
+
+## Limite du dispositif
+
+Le système répartit mieux les heures choisies ; il ne peut pas empêcher les retards. La capacité annoncée de 100 places assises ne devient pas un plafond automatique : vous avez rejeté les limites supplémentaires par créneau.
