@@ -51,3 +51,9 @@
 - [x] Recherches en lecture seule (réservations, canaux, clients) avec calculs testés.
 - [x] Assistant qui choisit ses recherches puis répond ; écran avec indication de recherche et nouvelles suggestions (écran non vérifié en session connectée).
 - [x] Comparer ses réponses aux chiffres réels de la base (samedi 19 décembre : 134 personnes Présent, identique à la base).
+
+# Assistant : conversation complète avec historique
+- [x] Enregistrer les discussions (privées à chaque membre de l'équipe).
+- [x] Manière de répondre complète et conversationnelle, historique relu côté serveur.
+- [x] Écran : liste des discussions, renommer, supprimer, arrêter, copier, régénérer, tableaux.
+- [x] Vérifier : réponses réelles, enregistrement, confidentialité entre comptes, écran ordinateur/téléphone.

@@ -29,6 +29,13 @@
       "when": 1797701513889,
       "tag": "0003_reservation_allergies_with_daily_purge",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797939051717,
+      "tag": "0004_assistant_conversations",
+      "breakpoints": true
     }
   ]
 }

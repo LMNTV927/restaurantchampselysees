@@ -4,19 +4,24 @@ export function adminClient() {
   return createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 }
 
-/** True only for a signed-in user holding the admin or serveur role. */
-export async function isStaff(req: Request): Promise<boolean> {
+/** The signed-in user's id when they hold the admin or serveur role, otherwise null. */
+export async function staffUserId(req: Request): Promise<string | null> {
   const auth = req.headers.get("Authorization") ?? "";
   const token = auth.replace(/^Bearer\s+/i, "");
-  if (!token) return false;
+  if (!token) return null;
   const supa = adminClient();
   const { data, error } = await supa.auth.getUser(token);
-  if (error || !data?.user) return false;
+  if (error || !data?.user) return null;
   for (const role of ["admin", "serveur"]) {
     const { data: ok } = await supa.rpc("has_role", { _user_id: data.user.id, _role: role });
-    if (ok) return true;
+    if (ok) return data.user.id;
   }
-  return false;
+  return null;
+}
+
+/** True only for a signed-in user holding the admin or serveur role. */
+export async function isStaff(req: Request): Promise<boolean> {
+  return (await staffUserId(req)) !== null;
 }
 
 export function unauthorized(cors: Record<string, string>) {

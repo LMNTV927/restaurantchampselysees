@@ -3,7 +3,8 @@ import { z } from "npm:zod@3.25.76";
 import { GatewayError, streamMessage } from "npm:@lovable.dev/ai-gateway@0.3.8";
 import type {} from "../_shared/ai-gateway/models.d.ts";
 import { fetchAll } from "../_shared/fetchAll.ts";
-import { adminClient, isStaff, unauthorized } from "../_shared/guard.ts";
+import { adminClient, staffUserId, unauthorized } from "../_shared/guard.ts";
+import { CONTEXT_MESSAGES, contextWindow, conversationTitle } from "../_shared/assistantConversation.ts";
 import {
   type AssistantRow, GROUP_KEYS, WEEKDAYS, addDays, channelPerformance, customerHistory,
   lastWeekday, listReservations, parisDateKey, reservationStats, toAssistantRow, weekdayOf,
@@ -13,11 +14,11 @@ const MODEL = "anthropic/claude-sonnet-5-5";
 const MAX_TURNS = 8;
 
 const BodySchema = z.object({
-  messages: z.array(z.object({
-    role: z.enum(["user", "assistant"]),
-    content: z.string().min(1).max(12000),
-  })).min(1).max(60),
-});
+  conversation_id: z.string().uuid().optional(),
+  message: z.string().trim().min(1).max(12000).optional(),
+  // Refaire la dernière réponse de la discussion, sans nouvelle question.
+  regenerate: z.boolean().optional(),
+}).refine((b) => (b.regenerate ? !!b.conversation_id : !!b.message), { message: "Message invalide." });
 
 const dateKey = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const timeKey = z.string().regex(/^\d{2}:\d{2}$/);
@@ -116,11 +117,53 @@ Deno.serve(async (req) => {
   const json = (body: unknown, status: number) =>
     new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
-  if (!(await isStaff(req))) return unauthorized(corsHeaders);
+  const userId = await staffUserId(req);
+  if (!userId) return unauthorized(corsHeaders);
   const parsed = BodySchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return json({ error: "Message invalide." }, 400);
 
   const supabase = adminClient();
+  const { message, regenerate } = parsed.data;
+
+  // La discussion appartient toujours à la personne connectée ; l'historique est relu ici, jamais reçu du navigateur.
+  let conversationId = parsed.data.conversation_id ?? "";
+  let title = "";
+  if (conversationId) {
+    const { data: conv } = await supabase.from("assistant_conversations")
+      .select("id, title").eq("id", conversationId).eq("user_id", userId).maybeSingle();
+    if (!conv) return json({ error: "Discussion introuvable." }, 404);
+    title = conv.title;
+  } else {
+    title = conversationTitle(message!);
+    const { data: conv, error } = await supabase.from("assistant_conversations")
+      .insert({ user_id: userId, title }).select("id").single();
+    if (error || !conv) return json({ error: "Impossible de créer la discussion." }, 500);
+    conversationId = conv.id;
+  }
+
+  if (regenerate) {
+    const { data: last } = await supabase.from("assistant_messages").select("id, role")
+      .eq("conversation_id", conversationId)
+      .order("created_at", { ascending: false }).order("id", { ascending: false }).limit(10);
+    const trailing: string[] = [];
+    for (const m of last || []) {
+      if (m.role !== "assistant") break;
+      trailing.push(m.id);
+    }
+    if (trailing.length) await supabase.from("assistant_messages").delete().in("id", trailing);
+  } else {
+    const { error } = await supabase.from("assistant_messages")
+      .insert({ conversation_id: conversationId, role: "user", content: message! });
+    if (error) return json({ error: "Impossible d'enregistrer votre question." }, 500);
+  }
+  await supabase.from("assistant_conversations").update({ updated_at: new Date().toISOString() }).eq("id", conversationId);
+
+  const { data: recent, error: historyError } = await supabase.from("assistant_messages").select("role, content")
+    .eq("conversation_id", conversationId)
+    .order("created_at", { ascending: false }).order("id", { ascending: false }).limit(CONTEXT_MESSAGES);
+  if (historyError) return json({ error: "Lecture de la discussion impossible." }, 500);
+  const history = contextWindow((recent || []).reverse().map((m) => ({ role: m.role as "user" | "assistant", content: m.content })));
+  if (history.length === 0 || history[history.length - 1].role !== "user") return json({ error: "Aucune question à traiter." }, 400);
   const today = parisDateKey(new Date());
 
   // Chargées une seule fois par question, à la première recherche. Les allergies ne sont jamais lues.
@@ -188,21 +231,31 @@ Données :
 - Liens de suivi existants : ${(channels || []).map((c) => `${c.name}${c.is_active ? "" : " (inactif)"}`).join(", ") || "aucun"}. L'« origine » d'une réservation distingue en plus Google Ads Search et P-max, OpenTable, TheFork, IA (assistant téléphonique) et Manuel.
 - L'historique commence en janvier 2026. Tu es en lecture seule : tu ne peux ni créer ni modifier de réservation.
 
-Style :
-- Français, bref, droit au but, sans introduction ni conclusion. Commence par le chiffre ou la réponse demandée.
-- 3 à 5 points au maximum, sauf demande explicite de détail. Un petit tableau markdown est bienvenu pour comparer.
+Manière de répondre :
+- Tu mènes une vraie conversation, en français, sur un ton naturel et professionnel. Tu tiens compte de tout ce qui a été dit plus haut dans la discussion : une relance comme « et le vendredi ? » ou « détaille par canal » se comprend avec les messages précédents.
+- Réponds de façon complète. Commence par la réponse directe à la question, puis développe : le détail des chiffres, ce qu'ils signifient pour l'établissement, les explications possibles, et des recommandations concrètes et applicables.
+- Structure avec des titres courts, des listes et des tableaux markdown quand ils rendent la lecture plus facile. Aucune limite de longueur : adapte-la à la question (une question simple reçoit une réponse simple ; une analyse reçoit une analyse complète). Si l'on te demande d'être bref, sois bref.
+- Si la demande est ambiguë (période, jour, canal), fais l'hypothèse la plus raisonnable, annonce-la, et propose l'alternative ; pose une question seulement quand tu ne peux pas avancer sans elle.
+- Tu peux aussi aider au-delà des chiffres : idées pour remplir une soirée creuse, rédaction d'un message ou d'une annonce, conseils de conversion et d'acquisition. Appuie-toi sur les données de l'établissement dès que c'est pertinent, et distingue clairement ce qui vient des chiffres de ce qui est ton conseil.
+- Termine, quand c'est utile, par une ou deux questions de suite que le gérant pourrait vouloir explorer.
 - Utilise toujours « Présent » et « Absent », jamais les termes anglais. Pourcentages arrondis à l'entier.
 - Indique la période analysée. Si une donnée manque ou n'est pas pointée, dis-le simplement.
-- Une ou deux pistes d'amélioration concrètes au maximum, seulement si elles découlent des chiffres.`;
+- Ne mentionne jamais le nom technique de tes outils.`;
 
   const encoder = new TextEncoder();
+  let cancelled = false;
+  let answer = "";
   const body = new ReadableStream<Uint8Array>({
     async start(controller) {
-      const send = (event: Record<string, unknown>) => controller.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\n\n`));
+      const send = (event: Record<string, unknown>) => {
+        if (cancelled) return;
+        try { controller.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\n\n`)); } catch { cancelled = true; }
+      };
+      send({ type: "conversation", id: conversationId, title });
       // deno-lint-ignore no-explicit-any
-      const convo: any[] = parsed.data.messages.map((m) => ({ role: m.role, content: m.content }));
+      const convo: any[] = history.map((m) => ({ role: m.role, content: m.content }));
       try {
-        for (let turn = 0; turn < MAX_TURNS; turn++) {
+        for (let turn = 0; turn < MAX_TURNS && !cancelled; turn++) {
           const stream = await streamMessage({
             model: MODEL,
             max_tokens: 16000,
@@ -216,6 +269,8 @@ Style :
           const blocks: any[] = [];
           let stopReason = "";
           for await (const event of stream) {
+            // L'utilisateur a cliqué sur « Arrêter » ou fermé la page : on garde ce qui est déjà écrit.
+            if (cancelled) break;
             // deno-lint-ignore no-explicit-any
             const e = event as any;
             if (e.type === "content_block_start") {
@@ -226,6 +281,7 @@ Style :
               const block = blocks[e.index];
               if (e.delta?.type === "text_delta" && block?.type === "text") {
                 block.text += e.delta.text;
+                answer += e.delta.text;
                 send({ type: "text", delta: e.delta.text });
               } else if (e.delta?.type === "input_json_delta" && block?.type === "tool_use") {
                 block.json += e.delta.partial_json;
@@ -234,6 +290,7 @@ Style :
               stopReason = e.delta?.stop_reason || stopReason;
             }
           }
+          if (cancelled) break;
           const content = blocks.filter(Boolean).filter((b) => b.type !== "text" || b.text).map((b) => {
             if (b.type !== "tool_use") return b;
             let input: unknown = {};
@@ -253,7 +310,10 @@ Style :
             results.push({ type: "tool_result", tool_use_id: call.id, content: JSON.stringify(result) });
           }
           convo.push({ role: "user", content: results });
-          send({ type: "text", delta: blocks.some((b) => b?.type === "text" && b.text) ? "\n\n" : "" });
+          if (blocks.some((b) => b?.type === "text" && b.text)) {
+            answer += "\n\n";
+            send({ type: "text", delta: "\n\n" });
+          }
         }
       } catch (e) {
         if (e instanceof GatewayError) {
@@ -267,10 +327,19 @@ Style :
           send({ type: "error", message: "Une erreur est survenue pendant l'analyse." });
         }
       } finally {
-        controller.enqueue(encoder.encode("data: [DONE]\n\n"));
-        controller.close();
+        if (answer.trim()) {
+          const { error } = await supabase.from("assistant_messages")
+            .insert({ conversation_id: conversationId, role: "assistant", content: answer.trim() });
+          if (error) console.error("ai-assistant save error:", error.message);
+          await supabase.from("assistant_conversations").update({ updated_at: new Date().toISOString() }).eq("id", conversationId);
+        }
+        try {
+          controller.enqueue(encoder.encode("data: [DONE]\n\n"));
+          controller.close();
+        } catch { /* la page a déjà coupé la connexion */ }
       }
     },
+    cancel() { cancelled = true; },
   });
 
   return new Response(body, { headers: { ...corsHeaders, "Content-Type": "text/event-stream", "Cache-Control": "no-cache" } });
