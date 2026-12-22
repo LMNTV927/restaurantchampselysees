@@ -32,3 +32,7 @@
 - [x] Date, convives puis heure ; badges vert sauge et alternative facultative.
 - [x] Dès 6 personnes : restauration jusqu'à 22h30 inclus, Club ouvert, contrôle des modifications client ; dashboard inchangé.
 - [x] Tests, vérifications ordinateur/téléphone et serveur (modification client avec réservation simulée, sans envoi).
+
+# Blocage du 24 décembre 2026
+- [x] Fermer le calendrier, les créations en ligne et les déplacements clients vers le 24 décembre ; préserver les réservations existantes et les ajouts manuels.
+- [x] Vérifier les dates voisines, les tests et le refus serveur.

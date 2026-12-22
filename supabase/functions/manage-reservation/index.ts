@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { cleanText, isValidTime, isValidDate } from "../_shared/validation.ts";
-import { isNewYearsEveMoveBlocked } from "../_shared/bookingRules.ts";
+import { isClosedDateMoveBlocked, closedDateMessage } from "../_shared/bookingRules.ts";
 import { isSaturdayChangeBlocked, SATURDAY_LIMIT_MESSAGE } from "../_shared/saturdayPacing.ts";
 
 const json = (body: unknown, status = 200) =>
@@ -63,8 +63,8 @@ Deno.serve(async (req) => {
       if (!Number.isInteger(guests) || guests < 1 || guests > 500) {
         return json({ error: "Nombre de convives invalide" }, 400);
       }
-      if (isNewYearsEveMoveBlocked(reservation.reservation_date, date)) {
-        return json({ error: "Les réservations du 31 décembre 2026 sont closes." }, 400);
+      if (isClosedDateMoveBlocked(reservation.reservation_date, date)) {
+        return json({ error: closedDateMessage(date) }, 400);
       }
       if (isSaturdayChangeBlocked(reservation, { reservation_date: date, reservation_time: time, guests_count: guests })) {
         return json({ error: SATURDAY_LIMIT_MESSAGE }, 400);

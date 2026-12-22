@@ -2,7 +2,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { BookingData } from '../BookingForm';
 import { addDays, format } from 'date-fns';
 import { fr } from 'date-fns/locale';
-import { isNewYearsEve2026 } from '@/lib/bookingRules';
+import { isOnlineBookingClosed } from '@/lib/bookingRules';
 
 interface DateStepProps {
   data: BookingData;
@@ -37,7 +37,7 @@ export function DateStep({ data, onUpdate }: DateStepProps) {
           defaultMonth={data.date || today}
           fromDate={today}
           toDate={maxDate}
-          disabled={isNewYearsEve2026}
+          disabled={isOnlineBookingClosed}
           locale={fr}
           className="rounded-xl border border-border bg-background p-4 pointer-events-auto"
           classNames={{
@@ -52,7 +52,7 @@ export function DateStep({ data, onUpdate }: DateStepProps) {
       </div>
 
       <p className="mt-4 text-sm text-muted-foreground">
-        Les réservations du 31 décembre 2026 sont closes.
+        Les réservations des 24 et 31 décembre 2026 sont closes.
       </p>
     </div>
   );

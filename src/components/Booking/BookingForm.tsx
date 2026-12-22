@@ -13,7 +13,7 @@ import { toast } from '@/hooks/use-toast';
 import { isValidPhone, emailError } from '@/lib/contactValidation';
 import { getCampaignAttribution } from '@/lib/campaignTracking';
 import { cleanAllergies, isAllergyConsentValid } from '@/lib/allergyConsent';
-import { isNewYearsEve2026 } from '@/lib/bookingRules';
+import { isOnlineBookingClosed, closedDateMessage } from '@/lib/bookingRules';
 import { bookingDateKey, isSaturdaySlotBlocked, SATURDAY_LIMIT_MESSAGE } from '@/lib/saturdayPacing';
 
 
@@ -69,7 +69,7 @@ export function BookingForm({ channelId, onSuccess }: BookingFormProps) {
   const canProceed = () => {
     switch (currentStep) {
       case 0:
-        return bookingData.date !== null && !isNewYearsEve2026(bookingData.date);
+        return bookingData.date !== null && !isOnlineBookingClosed(bookingData.date);
       case 1:
         return bookingData.guestsCount > 0;
       case 2:
@@ -103,10 +103,10 @@ export function BookingForm({ channelId, onSuccess }: BookingFormProps) {
 
   const submitBooking = async () => {
     if (!canProceed()) return;
-    if (!bookingData.date || isNewYearsEve2026(bookingData.date)) {
+    if (!bookingData.date || isOnlineBookingClosed(bookingData.date)) {
       toast({
         title: "Date indisponible",
-        description: "Les réservations du 31 décembre 2026 sont closes.",
+        description: closedDateMessage(bookingDateKey(bookingData.date)),
         variant: "destructive",
       });
       return;

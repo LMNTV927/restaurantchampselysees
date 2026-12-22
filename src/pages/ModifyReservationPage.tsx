@@ -12,7 +12,7 @@ import { DateStep } from '@/components/Booking/steps/DateStep';
 import { TimeStep } from '@/components/Booking/steps/TimeStep';
 import { GuestsStep } from '@/components/Booking/steps/GuestsStep';
 import { DISH_IMAGES, PRINCE_PALACE_LOGO } from '@/lib/dishImages';
-import { isNewYearsEve2026, NEW_YEARS_EVE_2026 } from '@/lib/bookingRules';
+import { isClosedDateMoveBlocked, closedDateMessage } from '@/lib/bookingRules';
 import { bookingDateKey, isSaturdayChangeBlocked, SATURDAY_LIMIT_MESSAGE } from '@/lib/saturdayPacing';
 
 const princePalaceLogo = PRINCE_PALACE_LOGO;
@@ -45,8 +45,8 @@ export default function ModifyReservationPage() {
   const [guestsCount, setGuestsCount] = useState(2);
   const [notes, setNotes] = useState('');
 
-  const isMovingToClosedNewYearsEve = Boolean(
-    date && isNewYearsEve2026(date) && reservation?.reservation_date !== NEW_YEARS_EVE_2026
+  const isMovingToClosedDate = Boolean(
+    date && reservation && isClosedDateMoveBlocked(reservation.reservation_date, bookingDateKey(date))
   );
 
   const isBlockedSaturdayChange = !!reservation && isSaturdayChangeBlocked(reservation, {
@@ -95,10 +95,10 @@ export default function ModifyReservationPage() {
 
   const handleSubmit = async () => {
     if (!reservation || !date || !time) return;
-    if (isMovingToClosedNewYearsEve) {
+    if (isMovingToClosedDate) {
       toast({
         title: "Date indisponible",
-        description: "Les réservations du 31 décembre 2026 sont closes.",
+        description: closedDateMessage(bookingDateKey(date)),
         variant: "destructive",
       });
       return;
@@ -291,7 +291,7 @@ export default function ModifyReservationPage() {
 
             <Button
               onClick={handleSubmit}
-              disabled={!date || !time || submitting || isMovingToClosedNewYearsEve || isBlockedSaturdayChange}
+              disabled={!date || !time || submitting || isMovingToClosedDate || isBlockedSaturdayChange}
               className="w-full bg-gradient-gold hover:shadow-gold text-charcoal font-semibold"
             >
               {submitting ? <><Loader2 className="w-4 h-4 animate-spin mr-2" /> Modification...</> : 'Confirmer les modifications'}
