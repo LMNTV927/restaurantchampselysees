@@ -1,4 +1,4 @@
-export { isSaturdayGroup, isSaturdaySlotBlocked, isSaturdayChangeBlocked, SATURDAY_LIMIT_MESSAGE } from '../../supabase/functions/_shared/saturdayPacing';
+export { isSaturdayGroup, isSaturdaySlotBlocked, isSaturdayChangeBlocked, SATURDAY_LIMIT_MESSAGE, RECOMMENDED_SATURDAY_SLOTS, saturdaySlotTone } from '../../supabase/functions/_shared/saturdayPacing';
 
 export function bookingDateKey(date: Date | null): string {
   if (!date) return '';

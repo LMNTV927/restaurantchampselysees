@@ -36,3 +36,8 @@
 # Blocage du 24 décembre 2026
 - [x] Fermer le calendrier, les créations en ligne et les déplacements clients vers le 24 décembre ; préserver les réservations existantes et les ajouts manuels.
 - [x] Vérifier les dates voisines, les tests et le refus serveur.
+
+# Nouveaux horaires du samedi
+- [x] Dernier créneau 22h dès 10 personnes ; 22h30 de 6 à 9, Club et autres jours inchangés.
+- [x] « Recommandé » de 17h à 20h, message exact et couleurs vert/jaune/orange dès 6 personnes ; orange à 22h confirmé.
+- [x] Vérifier créations, modifications et affichage ordinateur/téléphone (modification simulée, sans envoi).

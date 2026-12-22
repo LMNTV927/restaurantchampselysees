@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { BookingData } from '../BookingForm';
 import { getDayType, getSlotCategory, isRestaurantSlotBlocked, isNewYearsEve2026 } from '@/lib/bookingRules';
-import { bookingDateKey, isSaturdayGroup, isSaturdaySlotBlocked } from '@/lib/saturdayPacing';
+import { bookingDateKey, isSaturdayGroup, isSaturdaySlotBlocked, RECOMMENDED_SATURDAY_SLOTS, saturdaySlotTone } from '@/lib/saturdayPacing';
 import { useSaturdayAdvice } from '@/hooks/useSaturdayAdvice';
 
 interface TimeStepProps {
@@ -46,19 +46,9 @@ export function TimeStep({ data, onUpdate, modificationToken }: TimeStepProps) {
       <p className="text-muted-foreground mb-6">
         Choisissez votre créneau horaire préféré
       </p>
-      {saturdayGroup && recommended.length > 0 && (
+      {saturdayGroup && (
         <div className="mb-5 rounded-lg border border-recommendation/25 bg-recommendation/5 p-3">
-          <p className="text-sm text-foreground mb-3">Pour une arrivée plus sereine, privilégiez ces horaires.</p>
-          <div className="flex flex-wrap justify-center gap-2">
-            {recommended.map(time => (
-              <button key={time} type="button" aria-label={`${time} — Conseillé`}
-                onClick={() => onUpdate({ time })}
-                aria-pressed={data.time === time}
-                className={`rounded-lg border px-4 py-2 text-sm ${data.time === time ? 'border-primary bg-primary/10 text-foreground' : 'border-recommendation/30 bg-recommendation/10 text-foreground'}`}>
-                {time} <span className="ml-2 text-xs text-recommendation">Conseillé</span>
-              </button>
-            ))}
-          </div>
+          <p className="text-sm text-foreground">Pour une arrivée plus sereine, privilégiez les horaires recommandés.</p>
         </div>
       )}
       
@@ -71,6 +61,8 @@ export function TimeStep({ data, onUpdate, modificationToken }: TimeStepProps) {
         <div className="grid grid-cols-3 gap-3">
           {restaurantSlots.map((time) => {
             const blocked = isRestaurantSlotBlocked(data.date, time);
+            const tone = saturdayGroup ? saturdaySlotTone(time) : undefined;
+            const isRecommended = saturdayGroup && RECOMMENDED_SATURDAY_SLOTS.includes(time);
             return (
               <motion.button
                 key={time}
@@ -87,14 +79,15 @@ export function TimeStep({ data, onUpdate, modificationToken }: TimeStepProps) {
                       : 'border-border bg-background text-foreground hover:opacity-80'
                 }`}
                 style={{
-                  borderColor: !blocked && data.time === time ? (saturdayGroup ? 'hsl(var(--primary))' : '#F4B183') : undefined,
-                  backgroundColor: !blocked && data.time === time ? (saturdayGroup ? 'hsl(var(--primary) / 0.15)' : 'rgba(244, 177, 131, 0.2)') : undefined,
+                  borderColor: !blocked ? (data.time === time ? (saturdayGroup ? 'hsl(var(--primary))' : '#F4B183') : tone ? `hsl(var(--${tone}) / 0.6)` : undefined) : undefined,
+                  backgroundColor: !blocked ? (tone ? `hsl(var(--${tone}) / ${data.time === time ? '0.22' : '0.1'})` : data.time === time ? 'rgba(244, 177, 131, 0.2)' : undefined) : undefined,
+                  color: !blocked && tone ? `hsl(var(--${tone}))` : undefined,
                 }}
                 whileHover={blocked ? undefined : { scale: 1.02 }}
                 whileTap={blocked ? undefined : { scale: 0.98 }}
               >
                 {time}
-                {recommended.includes(time) && <span className="block mx-auto w-fit rounded-full bg-recommendation/10 px-2 py-0.5 text-[10px] text-recommendation mt-1">Conseillé</span>}
+                {isRecommended && <span className="block mx-auto w-fit rounded-full bg-recommendation/10 px-2 py-0.5 text-[10px] text-recommendation mt-1">Recommandé</span>}
                 {blocked && <span className="block text-[10px] mt-0.5">Plus disponible</span>}
               </motion.button>
             );

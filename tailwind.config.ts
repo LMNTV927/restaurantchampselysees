@@ -21,6 +21,8 @@ export default {
       colors: {
         border: "hsl(var(--border))",
         recommendation: "hsl(var(--recommendation))",
+        'arrival-yellow': "hsl(var(--arrival-yellow))",
+        'arrival-orange': "hsl(var(--arrival-orange))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",

@@ -1,13 +1,24 @@
 export const SATURDAY_GROUP_MIN = 6;
-export const SATURDAY_LIMIT_MESSAGE = "Le samedi, les groupes de 6 personnes et plus peuvent réserver en restauration jusqu’à 22h30. Choisissez une heure plus tôt ou un créneau Club.";
+export const SATURDAY_LIMIT_MESSAGE = "Le samedi, dernier créneau de restauration à 22h pour les groupes de 10 personnes et plus, et à 22h30 pour les groupes de 6 à 9 personnes. Choisissez une heure plus tôt ou un créneau Club.";
 export const RESTAURANT_SLOTS = ['17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00', '22:30'];
+export const RECOMMENDED_SATURDAY_SLOTS = RESTAURANT_SLOTS.filter(time => time <= '20:00');
+
+export function saturdaySlotTone(time: string): 'recommendation' | 'arrival-yellow' | 'arrival-orange' | undefined {
+  if (RESTAURANT_SLOTS.includes(time) && time <= '20:30') return 'recommendation';
+  if (['21:00', '21:30'].includes(time)) return 'arrival-yellow';
+  if (['22:00', '22:30'].includes(time)) return 'arrival-orange';
+  return undefined;
+}
 
 export function isSaturdayGroup(date: string, guests: number): boolean {
   return guests >= SATURDAY_GROUP_MIN && new Date(`${date}T12:00:00Z`).getUTCDay() === 6;
 }
 
 export function isSaturdaySlotBlocked(date: string, time: string, guests: number): boolean {
-  return isSaturdayGroup(date, guests) && ['23:00', '23:30', '00:00'].includes(time.slice(0, 5));
+  return isSaturdayGroup(date, guests) && (
+    ['23:00', '23:30', '00:00'].includes(time.slice(0, 5)) ||
+    (guests >= 10 && time.slice(0, 5) === '22:30')
+  );
 }
 
 export type BookingSelection = { reservation_date: string; reservation_time: string; guests_count: number };
@@ -38,13 +49,13 @@ function rankSaturdaySlots(rows: PacingReservation[], candidates: string[]) {
 }
 
 export function recommendSaturdaySlots(rows: PacingReservation[], candidates = RESTAURANT_SLOTS): string[] {
-  return rankSaturdaySlots(rows, candidates).slice(0, 2).map(r => r.time);
+  return rankSaturdaySlots(rows, candidates.filter(time => RECOMMENDED_SATURDAY_SLOTS.includes(time))).slice(0, 2).map(r => r.time);
 }
 
 export function saturdayAdvice(rows: PacingReservation[], candidates = RESTAURANT_SLOTS) {
   const ranked = rankSaturdaySlots(rows, candidates);
   return {
-    recommended: ranked.slice(0, 2).map(r => r.time),
+    recommended: recommendSaturdaySlots(rows, candidates),
     busier: ranked.filter(r => r.score > (ranked[0]?.score ?? 0)).map(r => r.time),
   };
 }
