@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion';
 import { BookingData } from '../BookingForm';
 import { getDayType, getSlotCategory, isRestaurantSlotBlocked, isNewYearsEve2026 } from '@/lib/bookingRules';
-import { bookingDateKey, isSaturdayGroup, isSaturdaySlotBlocked, RECOMMENDED_SATURDAY_SLOTS, saturdaySlotTone } from '@/lib/saturdayPacing';
-import { useSaturdayAdvice } from '@/hooks/useSaturdayAdvice';
+import { bookingDateKey, isSaturdayGroup, isSaturdaySlotBlocked, RECOMMENDED_SATURDAY_SLOTS, saturdaySlotTone, saturdayEarlierAlternative } from '@/lib/saturdayPacing';
 
 interface TimeStepProps {
   data: BookingData;
@@ -17,12 +16,10 @@ const allSlots = [
   '02:00', '02:30', '03:00', '03:30', '04:00', '04:30', '05:00'
 ];
 
-export function TimeStep({ data, onUpdate, modificationToken }: TimeStepProps) {
+export function TimeStep({ data, onUpdate }: TimeStepProps) {
   const dateKey = bookingDateKey(data.date);
   const saturdayGroup = isSaturdayGroup(dateKey, data.guestsCount);
-  const advice = useSaturdayAdvice(data.date, data.guestsCount, modificationToken);
-  const recommended = advice.isError ? [] : (advice.data?.recommended ?? []);
-  const busier = advice.isError ? [] : (advice.data?.busier ?? []);
+  const earlierAlternative = saturdayEarlierAlternative(dateKey, data.guestsCount, data.time);
   const handleTimeSelect = (time: string, blocked: boolean) => {
     if (blocked) return;
     onUpdate({ time });
@@ -95,11 +92,11 @@ export function TimeStep({ data, onUpdate, modificationToken }: TimeStepProps) {
         </div>
       </div>
 
-      {saturdayGroup && data.time && restaurantSlots.includes(data.time) && recommended.length > 0 && busier.includes(data.time) && !recommended.includes(data.time) && (
+      {earlierAlternative && restaurantSlots.includes(data.time) && restaurantSlots.includes(earlierAlternative) && (
         <div className="mb-6 rounded-lg border border-recommendation/20 p-3 text-sm">
-          <p className="text-muted-foreground">Pour un accueil plus fluide, nous vous conseillons plutôt {recommended[0].replace(':', 'h')}.</p>
-          <button type="button" onClick={() => onUpdate({ time: recommended[0] })} className="mt-2 text-recommendation underline underline-offset-4">
-            Choisir {recommended[0]}
+          <p className="text-muted-foreground">Pour un accueil plus fluide, nous vous conseillons plutôt {earlierAlternative.replace(':', 'h')}.</p>
+          <button type="button" onClick={() => onUpdate({ time: earlierAlternative })} className="mt-2 text-recommendation underline underline-offset-4">
+            Choisir {earlierAlternative}
           </button>
           <p className="mt-2 text-xs text-muted-foreground">Vous pouvez aussi conserver votre choix.</p>
         </div>

@@ -41,3 +41,7 @@
 - [x] Dernier créneau 22h dès 10 personnes ; 22h30 de 6 à 9, Club et autres jours inchangés.
 - [x] « Recommandé » de 17h à 20h, message exact et couleurs vert/jaune/orange dès 6 personnes ; orange à 22h confirmé.
 - [x] Vérifier créations, modifications et affichage ordinateur/téléphone (modification simulée, sans envoi).
+
+# Alternative facultative du samedi
+- [x] Proposer 21h pour 21h30, 21h30 pour 22h et 22h pour 22h30, uniquement dès 6 personnes le samedi.
+- [x] Vérifier que le choix reste conservé sans clic, avec couleurs et limites inchangées, en création et modification (ordinateur/téléphone, modification simulée sans envoi).
