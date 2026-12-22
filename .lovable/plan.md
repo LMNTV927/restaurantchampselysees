@@ -22,6 +22,14 @@ Orienter les groupes vers des heures plus tôt et moins chargées, sans limiter 
 5. Si le client choisit une heure plus chargée, proposer une alternative en un geste : **« Pour un accueil plus fluide, nous vous conseillons plutôt 20h30. »** L'heure citée sera calculée, jamais affichée systématiquement. Le client peut conserver son choix.
 6. Garder toutes les autres heures autorisées accessibles, sans présélection forcée.
 
+### Une touche de couleur élégante
+
+- Afficher « Conseillé » dans un petit badge vert sauge, avec un fond légèrement teinté et un texte suffisamment contrasté.
+- Éviter le vert vif, les gros boutons verts et les effets clignotants : la couleur sert de repère, pas de promotion.
+- Garder le noir et le doré comme identité principale ; le doré indique toujours l'heure sélectionnée, le vert indique seulement une recommandation.
+- Conserver le mot « Conseillé » pour que la couleur ne soit jamais le seul moyen de comprendre.
+- Vérifier la lisibilité sur téléphone et sur le fond réel du formulaire.
+
 Le conseil s'adapte automatiquement aux réservations réelles. Il repose sur un calcul explicable, sans intelligence artificielle générative ni décision arbitraire.
 
 ## Application et exceptions
