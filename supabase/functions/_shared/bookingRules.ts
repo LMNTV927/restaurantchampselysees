@@ -1,6 +1,8 @@
 // Règles métier de réservation partagées côté serveur (Edge Functions).
 // Miroir de src/lib/bookingRules.ts — à garder synchronisé si la logique change.
 
+import { isSaturdaySlotBlocked, SATURDAY_LIMIT_MESSAGE } from './saturdayPacing.ts';
+
 export type DayType = "weekday" | "friday" | "weekend";
 
 export function getDayType(dateStr: string): DayType {
@@ -36,10 +38,10 @@ export function isNewYearsEveMoveBlocked(originalDate: string, nextDate: string)
 }
 
 /** Retourne un message d'erreur si la réservation viole une règle métier, sinon null. */
-export function validateBookingRules(dateStr: string, _time: string, _guests: number): string | null {
+export function validateBookingRules(dateStr: string, time: string, guests: number): string | null {
   if (isNewYearsEve2026(dateStr)) {
     return "Les réservations du 31 décembre 2026 sont closes.";
   }
 
-  return null;
+  return isSaturdaySlotBlocked(dateStr, time, guests) ? SATURDAY_LIMIT_MESSAGE : null;
 }

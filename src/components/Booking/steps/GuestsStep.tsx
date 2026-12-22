@@ -41,6 +41,7 @@ export function GuestsStep({ data, onUpdate }: GuestsStepProps) {
         <Button
           variant="outline"
           size="icon"
+          aria-label="Retirer un convive"
           onClick={() => handleGuestsChange(-1)}
           disabled={data.guestsCount <= minGuests}
           className="h-12 w-12 rounded-full"
@@ -65,6 +66,7 @@ export function GuestsStep({ data, onUpdate }: GuestsStepProps) {
         <Button
           variant="outline"
           size="icon"
+          aria-label="Ajouter un convive"
           onClick={() => handleGuestsChange(1)}
           className="h-12 w-12 rounded-full"
         >

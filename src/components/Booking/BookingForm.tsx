@@ -14,6 +14,7 @@ import { isValidPhone, emailError } from '@/lib/contactValidation';
 import { getCampaignAttribution } from '@/lib/campaignTracking';
 import { cleanAllergies, isAllergyConsentValid } from '@/lib/allergyConsent';
 import { isNewYearsEve2026 } from '@/lib/bookingRules';
+import { bookingDateKey, isSaturdaySlotBlocked, SATURDAY_LIMIT_MESSAGE } from '@/lib/saturdayPacing';
 
 
 export interface BookingData {
@@ -35,8 +36,8 @@ interface BookingFormProps {
 
 const steps = [
   { id: 'date', title: 'Date', icon: Calendar },
-  { id: 'time', title: 'Heure', icon: Clock },
   { id: 'guests', title: 'Convives', icon: Users },
+  { id: 'time', title: 'Heure', icon: Clock },
   { id: 'contact', title: 'Contact', icon: User },
   { id: 'summary', title: 'Récapitulatif', icon: Check },
 ];
@@ -58,7 +59,11 @@ export function BookingForm({ channelId, onSuccess }: BookingFormProps) {
   });
 
   const updateBookingData = (updates: Partial<BookingData>) => {
-    setBookingData(prev => ({ ...prev, ...updates }));
+    setBookingData(prev => {
+      const next = { ...prev, ...updates };
+      if (isSaturdaySlotBlocked(bookingDateKey(next.date), next.time, next.guestsCount)) next.time = '';
+      return next;
+    });
   };
 
   const canProceed = () => {
@@ -66,9 +71,9 @@ export function BookingForm({ channelId, onSuccess }: BookingFormProps) {
       case 0:
         return bookingData.date !== null && !isNewYearsEve2026(bookingData.date);
       case 1:
-        return bookingData.time !== '';
-      case 2:
         return bookingData.guestsCount > 0;
+      case 2:
+        return bookingData.time !== '' && !isSaturdaySlotBlocked(bookingDateKey(bookingData.date), bookingData.time, bookingData.guestsCount);
       case 3:
         return (
           bookingData.customerName.trim().length >= 2 &&
@@ -107,6 +112,10 @@ export function BookingForm({ channelId, onSuccess }: BookingFormProps) {
       return;
     }
     
+    if (isSaturdaySlotBlocked(bookingDateKey(bookingData.date), bookingData.time, bookingData.guestsCount)) {
+      toast({ title: 'Choisissez une autre heure', description: SATURDAY_LIMIT_MESSAGE, variant: 'destructive' });
+      return;
+    }
     setIsSubmitting(true);
     
     try {
@@ -241,9 +250,9 @@ export function BookingForm({ channelId, onSuccess }: BookingFormProps) {
       case 0:
         return <DateStep data={bookingData} onUpdate={updateBookingData} />;
       case 1:
-        return <TimeStep data={bookingData} onUpdate={updateBookingData} />;
-      case 2:
         return <GuestsStep data={bookingData} onUpdate={updateBookingData} />;
+      case 2:
+        return <TimeStep data={bookingData} onUpdate={updateBookingData} />;
       case 3:
         return <ContactStep data={bookingData} onUpdate={updateBookingData} />;
       case 4:
@@ -283,7 +292,7 @@ export function BookingForm({ channelId, onSuccess }: BookingFormProps) {
               <div key={step.id} className="flex items-center">
                 <motion.div
                   className={`
-                    w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all duration-300
+                    w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-full flex items-center justify-center border-2 transition-all duration-300
                     ${isActive 
                       ? 'bg-primary border-primary text-primary-foreground' 
                       : isCompleted 
@@ -298,7 +307,7 @@ export function BookingForm({ channelId, onSuccess }: BookingFormProps) {
                 </motion.div>
                 {index < steps.length - 1 && (
                   <div className={`
-                    w-8 h-0.5 mx-2 transition-colors duration-300
+                    w-3 sm:w-8 h-0.5 mx-1 sm:mx-2 transition-colors duration-300
                     ${isCompleted ? 'bg-success' : 'bg-border'}
                   `} />
                 )}

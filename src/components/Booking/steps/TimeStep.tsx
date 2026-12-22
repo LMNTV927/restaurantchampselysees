@@ -1,10 +1,13 @@
 import { motion } from 'framer-motion';
 import { BookingData } from '../BookingForm';
 import { getDayType, getSlotCategory, isRestaurantSlotBlocked, isNewYearsEve2026 } from '@/lib/bookingRules';
+import { bookingDateKey, isSaturdayGroup, isSaturdaySlotBlocked } from '@/lib/saturdayPacing';
+import { useSaturdayAdvice } from '@/hooks/useSaturdayAdvice';
 
 interface TimeStepProps {
   data: BookingData;
   onUpdate: (updates: Partial<BookingData>) => void;
+  modificationToken?: string;
 }
 
 const allSlots = [
@@ -14,14 +17,19 @@ const allSlots = [
   '02:00', '02:30', '03:00', '03:30', '04:00', '04:30', '05:00'
 ];
 
-export function TimeStep({ data, onUpdate }: TimeStepProps) {
+export function TimeStep({ data, onUpdate, modificationToken }: TimeStepProps) {
+  const dateKey = bookingDateKey(data.date);
+  const saturdayGroup = isSaturdayGroup(dateKey, data.guestsCount);
+  const advice = useSaturdayAdvice(data.date, data.guestsCount, modificationToken);
+  const recommended = advice.isError ? [] : (advice.data?.recommended ?? []);
+  const busier = advice.isError ? [] : (advice.data?.busier ?? []);
   const handleTimeSelect = (time: string, blocked: boolean) => {
     if (blocked) return;
     onUpdate({ time });
   };
 
   const dayType = getDayType(data.date);
-  const restaurantSlots = allSlots.filter(t => getSlotCategory(t, dayType) === 'restaurant');
+  const restaurantSlots = allSlots.filter(t => getSlotCategory(t, dayType) === 'restaurant' && !isSaturdaySlotBlocked(dateKey, t, data.guestsCount));
   const clubSlots = allSlots.filter(t => getSlotCategory(t, dayType) === 'club');
 
   const isChampionsLeagueFinal =
@@ -38,6 +46,21 @@ export function TimeStep({ data, onUpdate }: TimeStepProps) {
       <p className="text-muted-foreground mb-6">
         Choisissez votre créneau horaire préféré
       </p>
+      {saturdayGroup && recommended.length > 0 && (
+        <div className="mb-5 rounded-lg border border-recommendation/25 bg-recommendation/5 p-3">
+          <p className="text-sm text-foreground mb-3">Pour une arrivée plus sereine, privilégiez ces horaires.</p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {recommended.map(time => (
+              <button key={time} type="button" aria-label={`${time} — Conseillé`}
+                onClick={() => onUpdate({ time })}
+                aria-pressed={data.time === time}
+                className={`rounded-lg border px-4 py-2 text-sm ${data.time === time ? 'border-primary bg-primary/10 text-foreground' : 'border-recommendation/30 bg-recommendation/10 text-foreground'}`}>
+                {time} <span className="ml-2 text-xs text-recommendation">Conseillé</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       
       {/* Restauration */}
       <div className="mb-6">
@@ -51,6 +74,8 @@ export function TimeStep({ data, onUpdate }: TimeStepProps) {
             return (
               <motion.button
                 key={time}
+                aria-label={time}
+                aria-pressed={data.time === time}
                 onClick={() => handleTimeSelect(time, blocked)}
                 disabled={blocked}
                 title={blocked ? 'Ce créneau n\'est plus disponible le 31 décembre' : undefined}
@@ -62,19 +87,30 @@ export function TimeStep({ data, onUpdate }: TimeStepProps) {
                       : 'border-border bg-background text-foreground hover:opacity-80'
                 }`}
                 style={{
-                  borderColor: !blocked && data.time === time ? '#F4B183' : undefined,
-                  backgroundColor: !blocked && data.time === time ? 'rgba(244, 177, 131, 0.2)' : undefined,
+                  borderColor: !blocked && data.time === time ? (saturdayGroup ? 'hsl(var(--primary))' : '#F4B183') : undefined,
+                  backgroundColor: !blocked && data.time === time ? (saturdayGroup ? 'hsl(var(--primary) / 0.15)' : 'rgba(244, 177, 131, 0.2)') : undefined,
                 }}
                 whileHover={blocked ? undefined : { scale: 1.02 }}
                 whileTap={blocked ? undefined : { scale: 0.98 }}
               >
                 {time}
+                {recommended.includes(time) && <span className="block mx-auto w-fit rounded-full bg-recommendation/10 px-2 py-0.5 text-[10px] text-recommendation mt-1">Conseillé</span>}
                 {blocked && <span className="block text-[10px] mt-0.5">Plus disponible</span>}
               </motion.button>
             );
           })}
         </div>
       </div>
+
+      {saturdayGroup && data.time && restaurantSlots.includes(data.time) && recommended.length > 0 && busier.includes(data.time) && !recommended.includes(data.time) && (
+        <div className="mb-6 rounded-lg border border-recommendation/20 p-3 text-sm">
+          <p className="text-muted-foreground">Pour un accueil plus fluide, nous vous conseillons plutôt {recommended[0].replace(':', 'h')}.</p>
+          <button type="button" onClick={() => onUpdate({ time: recommended[0] })} className="mt-2 text-recommendation underline underline-offset-4">
+            Choisir {recommended[0]}
+          </button>
+          <p className="mt-2 text-xs text-muted-foreground">Vous pouvez aussi conserver votre choix.</p>
+        </div>
+      )}
 
       {isNewYearsEve2026(data.date) && (
         <div
@@ -98,6 +134,8 @@ export function TimeStep({ data, onUpdate }: TimeStepProps) {
           {clubSlots.map((time) => (
             <motion.button
               key={time}
+              aria-label={time}
+              aria-pressed={data.time === time}
               onClick={() => handleTimeSelect(time, false)}
               className={`p-3 rounded-lg border-2 transition-all duration-200 font-medium ${
                 data.time === time
@@ -105,8 +143,8 @@ export function TimeStep({ data, onUpdate }: TimeStepProps) {
                   : 'border-border bg-background text-foreground hover:opacity-80'
               }`}
               style={{
-                borderColor: data.time === time ? '#C8A2FF' : undefined,
-                backgroundColor: data.time === time ? 'rgba(200, 162, 255, 0.2)' : undefined,
+                borderColor: data.time === time ? (saturdayGroup ? 'hsl(var(--primary))' : '#C8A2FF') : undefined,
+                backgroundColor: data.time === time ? (saturdayGroup ? 'hsl(var(--primary) / 0.15)' : 'rgba(200, 162, 255, 0.2)') : undefined,
               }}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}

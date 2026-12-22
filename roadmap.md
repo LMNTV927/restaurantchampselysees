@@ -26,3 +26,9 @@
 - [x] Simplifier le titre en « Mentions légales » et harmoniser les métadonnées.
 - [x] Préciser la suppression manuelle régulière par l’équipe des réservations après 3 ans, sans ajouter d’automatisation.
 - [x] Vérifier le rendu des trois pages et le contrôle de build.
+
+# Arrivées des groupes le samedi
+- [x] Conseils agrégés selon les réservations, sans quotas et sans données client publiques.
+- [x] Date, convives puis heure ; badges vert sauge et alternative facultative.
+- [x] Dès 6 personnes : restauration jusqu'à 22h30 inclus, Club ouvert, contrôle des modifications client ; dashboard inchangé.
+- [x] Tests, vérifications ordinateur/téléphone et serveur (modification client avec réservation simulée, sans envoi).

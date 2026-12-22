@@ -13,6 +13,7 @@ import { TimeStep } from '@/components/Booking/steps/TimeStep';
 import { GuestsStep } from '@/components/Booking/steps/GuestsStep';
 import { DISH_IMAGES, PRINCE_PALACE_LOGO } from '@/lib/dishImages';
 import { isNewYearsEve2026, NEW_YEARS_EVE_2026 } from '@/lib/bookingRules';
+import { bookingDateKey, isSaturdayChangeBlocked, SATURDAY_LIMIT_MESSAGE } from '@/lib/saturdayPacing';
 
 const princePalaceLogo = PRINCE_PALACE_LOGO;
 const dishImages = DISH_IMAGES;
@@ -47,6 +48,21 @@ export default function ModifyReservationPage() {
   const isMovingToClosedNewYearsEve = Boolean(
     date && isNewYearsEve2026(date) && reservation?.reservation_date !== NEW_YEARS_EVE_2026
   );
+
+  const isBlockedSaturdayChange = !!reservation && isSaturdayChangeBlocked(reservation, {
+    reservation_date: bookingDateKey(date), reservation_time: time, guests_count: guestsCount,
+  });
+  const updateSelection = (updates: { date?: Date | null; time?: string; guestsCount?: number }) => {
+    const nextDate = updates.date === undefined ? date : updates.date;
+    const nextGuests = updates.guestsCount ?? guestsCount;
+    const nextTime = updates.time ?? time;
+    if (updates.date !== undefined) setDate(nextDate);
+    if (updates.guestsCount !== undefined) setGuestsCount(nextGuests);
+    if (reservation && isSaturdayChangeBlocked(reservation, {
+      reservation_date: bookingDateKey(nextDate), reservation_time: nextTime, guests_count: nextGuests,
+    })) setTime('');
+    else setTime(nextTime);
+  };
 
   useEffect(() => {
     const fetchReservation = async () => {
@@ -85,6 +101,10 @@ export default function ModifyReservationPage() {
         description: "Les réservations du 31 décembre 2026 sont closes.",
         variant: "destructive",
       });
+      return;
+    }
+    if (isBlockedSaturdayChange) {
+      toast({ title: "Choisissez une autre heure", description: SATURDAY_LIMIT_MESSAGE, variant: "destructive" });
       return;
     }
     setSubmitting(true);
@@ -229,18 +249,7 @@ export default function ModifyReservationPage() {
               </label>
               <DateStep
                 data={{ date, time, guestsCount, customerName: '', customerPhone: '' }}
-                onUpdate={(updates) => { if (updates.date !== undefined) setDate(updates.date ?? null); }}
-              />
-            </div>
-
-            {/* Time */}
-            <div>
-              <label className="text-sm text-muted-foreground flex items-center gap-2 mb-2">
-                <Clock className="w-4 h-4" /> Heure
-              </label>
-              <TimeStep
-                data={{ date, time, guestsCount, customerName: '', customerPhone: '' }}
-                onUpdate={(updates) => { if (updates.time) setTime(updates.time); }}
+                onUpdate={updateSelection}
               />
             </div>
 
@@ -251,7 +260,19 @@ export default function ModifyReservationPage() {
               </label>
               <GuestsStep
                 data={{ date, time, guestsCount, customerName: '', customerPhone: '' }}
-                onUpdate={(updates) => { if (updates.guestsCount) setGuestsCount(updates.guestsCount); }}
+                onUpdate={updateSelection}
+              />
+            </div>
+
+            {/* Time */}
+            <div>
+              <label className="text-sm text-muted-foreground flex items-center gap-2 mb-2">
+                <Clock className="w-4 h-4" /> Heure
+              </label>
+              <TimeStep
+                data={{ date, time, guestsCount, customerName: '', customerPhone: '' }}
+                onUpdate={updateSelection}
+                modificationToken={token}
               />
             </div>
 
@@ -270,7 +291,7 @@ export default function ModifyReservationPage() {
 
             <Button
               onClick={handleSubmit}
-              disabled={!date || !time || submitting || isMovingToClosedNewYearsEve}
+              disabled={!date || !time || submitting || isMovingToClosedNewYearsEve || isBlockedSaturdayChange}
               className="w-full bg-gradient-gold hover:shadow-gold text-charcoal font-semibold"
             >
               {submitting ? <><Loader2 className="w-4 h-4 animate-spin mr-2" /> Modification...</> : 'Confirmer les modifications'}

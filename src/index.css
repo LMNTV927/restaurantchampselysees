@@ -46,6 +46,7 @@
     
     --success: 142 76% 36%;
     --success-foreground: var(--paper);
+    --recommendation: 145 24% 72%;
     
     --warning: 38 92% 50%;
     --warning-foreground: var(--charcoal);
@@ -73,6 +74,7 @@
   }
   
   .light {
+    --recommendation: 145 25% 30%;
     --background: var(--paper);
     --foreground: var(--charcoal);
     
