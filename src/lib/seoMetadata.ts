@@ -144,6 +144,10 @@ export const PAGE_METADATA: Record<string, PageMetadata> = {
     title: "Soirée alumni à Paris 8e | Retrouvailles anciens élèves",
     description: "Soirée alumni à Paris 8 : cartons par année de promo, plan de table, no-show des inscriptions, déroulé de 19h à minuit et formats de 10 à 500 convives.",
   },
+  "/diner-association-professionnelle-paris": {
+    title: "Dîner association professionnelle Paris 8e | Prince Palace",
+    description: "Dîner annuel d'une association professionnelle à Paris 8 : assemblée générale avant le repas, tables brassées, cartons neutres et devis détaillé.",
+  },
   "/restaurant": {
     title: "Restaurant lounge Champs-Élysées | Prince Palace Paris 8",
     description: "Dînez tard dans un restaurant lounge des Champs-Élysées : cuisine généreuse, ambiance feutrée et service soigné. Réservez votre table à Paris 8 en ligne.",
