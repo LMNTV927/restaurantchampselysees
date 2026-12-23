@@ -14,7 +14,7 @@ import { isValidPhone, emailError } from '@/lib/contactValidation';
 import { getCampaignAttribution } from '@/lib/campaignTracking';
 import { cleanAllergies, isAllergyConsentValid } from '@/lib/allergyConsent';
 import { isOnlineBookingClosed, closedDateMessage } from '@/lib/bookingRules';
-import { bookingDateKey, isSaturdaySlotBlocked, SATURDAY_LIMIT_MESSAGE } from '@/lib/saturdayPacing';
+import { bookingDateKey, bookingDateLabel, isSaturdaySlotBlocked, SATURDAY_LIMIT_MESSAGE } from '@/lib/saturdayPacing';
 
 
 export interface BookingData {
@@ -126,11 +126,9 @@ export function BookingForm({ channelId, onSuccess }: BookingFormProps) {
         .eq('id', channelId)
         .single();
 
-      // Format the date correctly in Paris timezone to avoid timezone offset issues
-      // This ensures the selected date is stored exactly as the user selected it
-      const reservationDate = bookingData.date!.toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
-      console.log('Date sélectionnée par l\'utilisateur:', bookingData.date);
-      console.log('Date formatée pour la base de données:', reservationDate);
+      // Le jour cliqué dans le calendrier, tel quel : aucune conversion de fuseau,
+      // sinon un appareil en avance sur Paris enregistre la veille.
+      const reservationDate = bookingDateKey(bookingData.date);
 
       const attribution = getCampaignAttribution();
 
@@ -173,12 +171,7 @@ export function BookingForm({ channelId, onSuccess }: BookingFormProps) {
           : "Votre table a été réservée avec succès.",
       });
 
-      const dateLong = bookingData.date!.toLocaleDateString('fr-FR', {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      });
+      const dateLong = bookingDateLabel(reservationDate);
 
       // Email de confirmation (arrière-plan)
       if (bookingData.customerEmail && bookingData.customerEmail.trim()) {

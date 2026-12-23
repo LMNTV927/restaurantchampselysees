@@ -37,7 +37,18 @@ function pad(n: number): string {
   return n.toString().padStart(2, "0");
 }
 
-export function parseDate(text: string): string | null {
+/**
+ * Année d'une date écrite sans année : la prochaine occurrence. Une date tombant
+ * plus de 60 jours avant la réception appartient à l'année suivante
+ * (e-mail de décembre pour janvier).
+ */
+export function inferYear(month: number, day: number, now = new Date()): number {
+  const year = now.getUTCFullYear();
+  const candidate = Date.UTC(year, month - 1, day);
+  return candidate < now.getTime() - 60 * 86_400_000 ? year + 1 : year;
+}
+
+export function parseDate(text: string, now = new Date()): string | null {
   let m = text.match(/\b(20\d{2})-(\d{2})-(\d{2})\b/);
   if (m) return `${m[1]}-${m[2]}-${m[3]}`;
 
@@ -48,7 +59,7 @@ export function parseDate(text: string): string | null {
   if (m) {
     const month = MONTHS[m[2].toLowerCase()];
     if (month) {
-      const year = m[3] ? +m[3] : new Date().getFullYear();
+      const year = m[3] ? +m[3] : inferYear(month, +m[1], now);
       return `${year}-${pad(month)}-${pad(+m[1])}`;
     }
   }
@@ -57,7 +68,7 @@ export function parseDate(text: string): string | null {
   if (m) {
     const month = MONTHS[m[1].toLowerCase()];
     if (month) {
-      const year = m[3] ? +m[3] : new Date().getFullYear();
+      const year = m[3] ? +m[3] : inferYear(month, +m[2], now);
       return `${year}-${pad(month)}-${pad(+m[2])}`;
     }
   }

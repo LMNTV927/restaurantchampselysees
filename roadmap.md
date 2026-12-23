@@ -57,3 +57,9 @@
 - [x] Manière de répondre complète et conversationnelle, historique relu côté serveur.
 - [x] Écran : liste des discussions, renommer, supprimer, arrêter, copier, régénérer, tableaux.
 - [x] Vérifier : réponses réelles, enregistrement, confidentialité entre comptes, écran ordinateur/téléphone.
+
+# Réservations enregistrées à la mauvaise date
+- [x] Enregistrer le jour cliqué, sans conversion de fuseau (réservation, modification, dashboard).
+- [x] Refus serveur des dates passées ; année correcte des e-mails OpenTable sans année.
+- [x] Corriger les quatre réservations OpenTable de janvier ; liste des réservations à contrôler.
+- [x] Vérifier dans le navigateur avec des appareils réglés sur d'autres fuseaux.

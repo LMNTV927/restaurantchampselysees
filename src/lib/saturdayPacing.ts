@@ -10,3 +10,10 @@ export function bookingDateKey(date: Date | null): string {
   if (!date) return '';
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
+
+/** Libellé long en français d'une date AAAA-MM-JJ, identique sur tous les fuseaux. */
+export function bookingDateLabel(dateKey: string): string {
+  return new Date(`${dateKey}T12:00:00Z`).toLocaleDateString('fr-FR', {
+    timeZone: 'UTC', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+  });
+}

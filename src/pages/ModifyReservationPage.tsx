@@ -13,7 +13,7 @@ import { TimeStep } from '@/components/Booking/steps/TimeStep';
 import { GuestsStep } from '@/components/Booking/steps/GuestsStep';
 import { DISH_IMAGES, PRINCE_PALACE_LOGO } from '@/lib/dishImages';
 import { isClosedDateMoveBlocked, closedDateMessage } from '@/lib/bookingRules';
-import { bookingDateKey, isSaturdayChangeBlocked, SATURDAY_LIMIT_MESSAGE } from '@/lib/saturdayPacing';
+import { bookingDateKey, bookingDateLabel, isSaturdayChangeBlocked, SATURDAY_LIMIT_MESSAGE } from '@/lib/saturdayPacing';
 
 const princePalaceLogo = PRINCE_PALACE_LOGO;
 const dishImages = DISH_IMAGES;
@@ -110,10 +110,8 @@ export default function ModifyReservationPage() {
     setSubmitting(true);
 
     try {
-      const newDate = date.toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
-      const formattedDate = date.toLocaleDateString('fr-FR', {
-        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-      });
+      const newDate = bookingDateKey(date);
+      const formattedDate = bookingDateLabel(newDate);
 
       const { data: res, error: fnError } = await supabase.functions.invoke('manage-reservation', {
         body: {

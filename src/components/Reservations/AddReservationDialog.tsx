@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { bookingDateKey } from "@/lib/saturdayPacing";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -89,10 +90,7 @@ export function AddReservationDialog({ onReservationAdded }: AddReservationDialo
   const onSubmit = async (values: FormValues) => {
     setIsSubmitting(true);
     try {
-      // Format the date correctly in Paris timezone
-      const reservationDate = values.reservationDate.toLocaleDateString('sv-SE', { 
-        timeZone: 'Europe/Paris' 
-      });
+      const reservationDate = bookingDateKey(values.reservationDate);
 
       // Get the first active channel with its name
       const { data: channels, error: channelError } = await supabase

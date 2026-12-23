@@ -58,3 +58,18 @@ export function validateBookingRules(dateStr: string, time: string, guests: numb
 
   return isSaturdaySlotBlocked(dateStr, time, guests) ? SATURDAY_LIMIT_MESSAGE : null;
 }
+
+export const PAST_DATE_MESSAGE = "Cette date est déjà passée. Merci de choisir une autre date.";
+
+/**
+ * Vrai si la date demandée est antérieure à la veille (heure de Paris).
+ * La veille reste tolérée pour un appareil en retard sur Paris.
+ */
+export function isPastBookingDate(dateStr: string, now = new Date()): boolean {
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit",
+  }).format(now);
+  const d = new Date(`${today}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return dateStr < d.toISOString().slice(0, 10);
+}

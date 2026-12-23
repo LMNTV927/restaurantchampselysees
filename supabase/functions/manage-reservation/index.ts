@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { cleanText, isValidTime, isValidDate } from "../_shared/validation.ts";
-import { isClosedDateMoveBlocked, closedDateMessage } from "../_shared/bookingRules.ts";
+import { isClosedDateMoveBlocked, closedDateMessage, isPastBookingDate, PAST_DATE_MESSAGE } from "../_shared/bookingRules.ts";
 import { isSaturdayChangeBlocked, SATURDAY_LIMIT_MESSAGE } from "../_shared/saturdayPacing.ts";
 
 const json = (body: unknown, status = 200) =>
@@ -59,6 +59,9 @@ Deno.serve(async (req) => {
       const notes = body.notes ? cleanText(String(body.notes)).slice(0, 1000) : null;
 
       if (!isValidDate(date)) return json({ error: "Date invalide" }, 400);
+      if (date !== reservation.reservation_date && isPastBookingDate(date)) {
+        return json({ error: PAST_DATE_MESSAGE }, 400);
+      }
       if (!isValidTime(time)) return json({ error: "Horaire invalide (17:00 – 05:00)" }, 400);
       if (!Number.isInteger(guests) || guests < 1 || guests > 500) {
         return json({ error: "Nombre de convives invalide" }, 400);

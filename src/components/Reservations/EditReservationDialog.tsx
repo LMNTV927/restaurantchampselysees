@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { bookingDateKey } from "@/lib/saturdayPacing";
 import { shouldLoadFormValues, assertReservationUpdated } from "@/lib/editReservationForm";
 import { Pencil, CalendarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -118,9 +119,7 @@ export function EditReservationDialog({ reservation, onUpdated }: EditReservatio
   const onSubmit = async (values: FormValues) => {
     setIsSubmitting(true);
     try {
-      const reservationDate = values.reservationDate.toLocaleDateString('sv-SE', {
-        timeZone: 'Europe/Paris',
-      });
+      const reservationDate = bookingDateKey(values.reservationDate);
 
       const { data, error } = await supabase
         .from('reservations')

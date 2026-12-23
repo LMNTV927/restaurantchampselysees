@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { cleanText, normalizePhone, normalizeEmail, isValidTime, isValidDate } from "../_shared/validation.ts";
-import { validateBookingRules } from "../_shared/bookingRules.ts";
+import { validateBookingRules, isPastBookingDate, PAST_DATE_MESSAGE } from "../_shared/bookingRules.ts";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -48,6 +48,7 @@ Deno.serve(async (req) => {
     if (!phone) return json({ error: "Numéro de téléphone invalide" }, 400);
     if (email.invalid) return json({ error: "Adresse e-mail invalide" }, 400);
     if (!isValidDate(date)) return json({ error: "Date invalide" }, 400);
+    if (isPastBookingDate(date)) return json({ error: PAST_DATE_MESSAGE }, 400);
     if (!isValidTime(time)) return json({ error: "Horaire invalide (17:00 – 05:00)" }, 400);
     if (allergies && !allergyConsent) return json({ error: "Merci de cocher la case d'accord pour vos allergies" }, 400);
     if (!Number.isInteger(guests) || guests < 1 || guests > 500) return json({ error: "Nombre de convives invalide" }, 400);
