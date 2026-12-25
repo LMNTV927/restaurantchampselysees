@@ -45,6 +45,7 @@ import SoireeClubSportif from "./pages/site/SoireeClubSportif";
 import InaugurationLocaux from "./pages/site/InaugurationLocaux";
 import SoireeAlumni from "./pages/site/SoireeAlumni";
 import DinerAssociationProfessionnelle from "./pages/site/DinerAssociationProfessionnelle";
+import CeremonieParrainageEcole from "./pages/site/CeremonieParrainageEcole";
 import Restaurant from "./pages/site/Restaurant";
 import Galerie from "./pages/site/Galerie";
 import Avis from "./pages/site/Avis";
@@ -149,6 +150,7 @@ export const routes: RouteRecord[] = [
           { path: "/inauguration-locaux-entreprise-paris", element: <InaugurationLocaux /> },
           { path: "/soiree-alumni-anciens-eleves-paris", element: <SoireeAlumni /> },
           { path: "/diner-association-professionnelle-paris", element: <DinerAssociationProfessionnelle /> },
+          { path: "/ceremonie-parrainage-ecole-paris", element: <CeremonieParrainageEcole /> },
           { path: "/restaurant", element: <Restaurant /> },
           { path: "/galerie", element: <Galerie /> },
           { path: "/avis", element: <Avis /> },
