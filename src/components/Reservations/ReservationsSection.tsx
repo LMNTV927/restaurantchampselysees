@@ -72,8 +72,8 @@ export function ReservationsSection() {
           reservationTime: cancellation.reservationTime, guestsCount: cancellation.guestsCount,
         });
       toast({ title: 'Réservation annulée', description: !notified
-        ? "L'annulation est enregistrée, mais une notification n'a pas pu être envoyée. Contactez le client."
-        : notifyClient ? 'Le client et le restaurant ont été prévenus.' : 'Sans notification au client.',
+        ? "L'annulation est enregistrée, mais l’e-mail n'a pas pu être envoyé. Contactez le client."
+        : notifyClient ? (cancellation.customerEmail ? 'Le client et le restaurant ont été prévenus par e-mail.' : 'Sans adresse e-mail client, seul le restaurant a été prévenu par e-mail.') : 'Sans notification au client.',
         variant: notified ? 'default' : 'destructive' });
       setCancelId(null);
     } catch {
@@ -802,9 +802,9 @@ export function ReservationsSection() {
           </AlertDialogHeader>
           <label className="flex items-center gap-3 text-sm">
             <Checkbox checked={notifyClient} onCheckedChange={v => setNotifyClient(v === true)} disabled={cancelling} />
-            Prévenir le client par e-mail et SMS
+            Prévenir le client par e-mail
           </label>
-          <p className="text-xs text-muted-foreground">Sans adresse e-mail client, le SMS et la copie au restaurant sont envoyés.</p>
+          <p className="text-xs text-muted-foreground">Sans adresse e-mail client, seule la copie au restaurant est envoyée. Aucun SMS n’est envoyé.</p>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={cancelling}>Conserver la réservation</AlertDialogCancel>
             <Button variant="destructive" disabled={cancelling} onClick={confirmCancellation}>

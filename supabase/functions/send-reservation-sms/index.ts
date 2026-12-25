@@ -1,6 +1,7 @@
 import { isStaff, unauthorized, guardReservationBody } from "../_shared/guard.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { cancellationSmsResponse } from "./cancellationPolicy.ts";
 import { confirmationMessage } from "./confirmationMessage.ts";
 
 
@@ -13,6 +14,9 @@ serve(async (req) => {
     const input = await guardReservationBody(req);
     if (!input) return unauthorized(corsHeaders);
     const { customerName, customerPhone, restaurantName, reservationDate, reservationTime, guestsCount, type } = input;
+
+    const skipped = cancellationSmsResponse(type, corsHeaders);
+    if (skipped) return skipped;
 
     if (!customerPhone) {
       return new Response(JSON.stringify({ error: 'Phone number is required' }), {
@@ -35,9 +39,7 @@ serve(async (req) => {
 
     let message: string;
 
-    if (type === 'cancellation') {
-      message = `Cher(e) ${customerName},\n\nVotre réservation au Prince Palace le ${reservationDate} à ${reservationTime} pour ${guestsCount} personnes a bien été annulée.\n\nNous espérons vous revoir bientôt !\n\nPour toute question, contactez-nous au 01 59 13 32 68.\n\nL'équipe du Prince Palace`;
-    } else if (type === 'modification') {
+    if (type === 'modification') {
       message = `Cher(e) ${customerName},\n\nVotre réservation au Prince Palace a été modifiée :\n📅 ${reservationDate}\n🕐 ${reservationTime}\n👥 ${guestsCount} personnes\n\nNous avons hâte de vous accueillir !\n\nPour toute question, contactez-nous au 01 59 13 32 68.\n\nL'équipe du Prince Palace`;
     } else {
       message = confirmationMessage(customerName, reservationDate, reservationTime, guestsCount);

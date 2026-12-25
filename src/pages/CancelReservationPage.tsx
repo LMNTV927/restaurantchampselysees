@@ -133,8 +133,8 @@ export default function CancelReservationPage() {
             </div>
             <h2 className="text-2xl font-playfair font-bold text-foreground mb-2">Réservation annulée</h2>
             <p className="text-muted-foreground">
-              {notificationsComplete ? 'Votre réservation a été annulée. Une confirmation vous a été envoyée.'
-                : "Votre réservation a été annulée, mais une notification n'a pas pu être envoyée. Contactez le restaurant pour le prévenir."}
+              {notificationsComplete ? (reservation?.customer_email ? 'Votre réservation a été annulée. Une confirmation vous a été envoyée par e-mail.' : 'Votre réservation a été annulée. Le restaurant a été prévenu par e-mail.')
+                : "Votre réservation a été annulée, mais l’e-mail n'a pas pu être envoyé. Contactez le restaurant pour le prévenir."}
             </p>
             <p className="text-muted-foreground mt-4 text-sm">
               Pour toute question, contactez-nous au <a href="tel:0159133268" className="text-primary hover:underline">01 59 13 32 68</a>

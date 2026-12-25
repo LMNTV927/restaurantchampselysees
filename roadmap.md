@@ -69,3 +69,8 @@
 - [x] Confirmation dashboard et notifications cochées par défaut, vérifiées ordinateur/téléphone sans envoi réel.
 - [x] Copie restaurant même sans e-mail client ; retrait de l'appel Google Agenda.
 - [x] Export de 137 annulations à venir, tests et vérification à l'écran ; aucune réservation réelle rétablie.
+
+# Annulations par e-mail uniquement
+- [x] Supprimer le SMS des deux parcours et bloquer les appels d’anciennes versions.
+- [x] Adapter la case et les messages, sans e-mail client annoncé lorsqu’il n’y en a pas.
+- [x] Vérifier les 11 tests, le dashboard et le lien client avec/sans e-mail (envois simulés) ; déployer la protection SMS.
