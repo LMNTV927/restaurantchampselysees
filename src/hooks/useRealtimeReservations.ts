@@ -140,9 +140,10 @@ export function useRealtimeReservations() {
 
   useEffect(() => {
     const sub = supabase
-      .channel('reservations-changes')
+      .channel(`reservations-changes-${crypto.randomUUID()}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'reservations' }, () => {
         queryClient.invalidateQueries({ queryKey: ['reservations'] });
+        queryClient.invalidateQueries({ queryKey: ['reservation-status-history'] });
         queryClient.invalidateQueries({ queryKey: ['dashboard'] });
         queryClient.invalidateQueries({ queryKey: ['channels'] });
       })

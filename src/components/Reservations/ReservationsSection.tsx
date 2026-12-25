@@ -26,6 +26,11 @@ import { getChannelColor } from "@/lib/channelColors";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { matchesReservationSearch } from "@/lib/reservationSearch";
+import { supabase } from "@/integrations/supabase/client";
+import { Checkbox } from "@/components/ui/checkbox";
+import { bookingDateLabel } from "@/lib/saturdayPacing";
+import { sendCancellationNotifications } from "@/lib/cancellationNotifications";
+import { ReservationStatusHistory } from "./ReservationStatusHistory";
 
 type ReservationStatus = "confirmed" | "show" | "no_show" | "cancelled";
 
@@ -45,10 +50,36 @@ export function ReservationsSection() {
   const [selectedPastDate, setSelectedPastDate] = useState<Date | undefined>(undefined);
   const [searchQuery, setSearchQuery] = useState("");
   const [customerPhone, setCustomerPhone] = useState<string | null>(null);
+  const [cancelId, setCancelId] = useState<string | null>(null);
+  const [notifyClient, setNotifyClient] = useState(true);
+  const [cancelling, setCancelling] = useState(false);
   const { toast } = useToast();
   const { reservations: realtimeReservations, duplicates, kpis, loading, updateReservationStatus, updateReservationNotes, deleteReservation, restoreReservation, refetch } = useRealtimeReservations();
   const { role } = useAuth();
   useYahooOpenTableAutoSync();
+
+  const cancellation = realtimeReservations.find(r => r.id === cancelId);
+  const confirmCancellation = async () => {
+    if (!cancellation || cancelling) return;
+    setCancelling(true);
+    try {
+      await updateReservationStatus(cancellation.id, 'cancelled');
+      const notified = !notifyClient || await sendCancellationNotifications(
+        (name, options) => supabase.functions.invoke(name, options), {
+          customerName: cancellation.customerName, customerPhone: cancellation.customerPhone,
+          customerEmail: cancellation.customerEmail, restaurantName: 'Prince Palace',
+          reservationDate: bookingDateLabel(cancellation.reservationDate),
+          reservationTime: cancellation.reservationTime, guestsCount: cancellation.guestsCount,
+        });
+      toast({ title: 'Réservation annulée', description: !notified
+        ? "L'annulation est enregistrée, mais une notification n'a pas pu être envoyée. Contactez le client."
+        : notifyClient ? 'Le client et le restaurant ont été prévenus.' : 'Sans notification au client.',
+        variant: notified ? 'default' : 'destructive' });
+      setCancelId(null);
+    } catch {
+      toast({ title: 'Erreur', description: "L'annulation n'a pas pu être enregistrée.", variant: 'destructive' });
+    } finally { setCancelling(false); }
+  };
 
 
 
@@ -558,6 +589,7 @@ export function ReservationsSection() {
                         </p>
                         <StatusBadge status={reservation.status} />
                       </div>
+                      {reservation.status === 'cancelled' && <ReservationStatusHistory id={reservation.id} />}
                       {reservation.customer.phone ? (
                         <button
                           type="button"
@@ -677,7 +709,10 @@ export function ReservationsSection() {
                           variant="outline" 
                           size="sm" 
                           className="premium-button"
-                          onClick={() => handleUpdateReservationStatus(reservation.id, reservation.status === "cancelled" ? "confirmed" : "cancelled")}
+                          onClick={() => {
+                            if (reservation.status === 'cancelled') handleUpdateReservationStatus(reservation.id, 'confirmed');
+                            else { setNotifyClient(true); setCancelId(reservation.id); }
+                          }}
                         >
                           {reservation.status === "cancelled" ? "Rétablir" : "Annuler"}
                         </Button>
@@ -757,6 +792,27 @@ export function ReservationsSection() {
         </Card>
       </motion.div>
 
+      <AlertDialog open={!!cancelId} onOpenChange={open => { if (!open && !cancelling) setCancelId(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Confirmer l'annulation</AlertDialogTitle>
+            <AlertDialogDescription>
+              {cancellation && <>{cancellation.customerName} — {bookingDateLabel(cancellation.reservationDate)} à {cancellation.reservationTime}, {cancellation.guestsCount} personnes. Téléphone : {cancellation.customerPhone}.<br />Cette réservation sera marquée « Annulée ».</>}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <label className="flex items-center gap-3 text-sm">
+            <Checkbox checked={notifyClient} onCheckedChange={v => setNotifyClient(v === true)} disabled={cancelling} />
+            Prévenir le client par e-mail et SMS
+          </label>
+          <p className="text-xs text-muted-foreground">Sans adresse e-mail client, le SMS et la copie au restaurant sont envoyés.</p>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={cancelling}>Conserver la réservation</AlertDialogCancel>
+            <Button variant="destructive" disabled={cancelling} onClick={confirmCancellation}>
+              {cancelling ? 'Annulation en cours…' : "Confirmer l'annulation"}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <CustomerHistoryDialog
         open={!!customerPhone}
         onOpenChange={(open) => { if (!open) setCustomerPhone(null); }}

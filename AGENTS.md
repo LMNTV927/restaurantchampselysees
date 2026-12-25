@@ -8,3 +8,5 @@
 - Keep Saturday pacing rules and scoring in the pure `supabase/functions/_shared/saturdayPacing.ts` module, re-exported by the frontend, to prevent client/server drift.
 - The dashboard assistant answers only from read-only tools computed in the pure `supabase/functions/_shared/assistantStats.ts` module (called through `@lovable.dev/ai-gateway`), never from a precomputed prompt summary, so figures stay exact and testable.
 - Derive a stored reservation date from the calendar `Date` only with `bookingDateKey` (local year/month/day) and label it with `bookingDateLabel`; never convert it through a time zone, which shifts the day for devices ahead of Paris.
+
+- Audit reservation status changes with the database trigger; server cancellations use the service-only `set_reservation_status` RPC so origin and status are recorded atomically, never annotated afterwards.

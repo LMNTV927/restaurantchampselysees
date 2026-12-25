@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { toast } from '@/hooks/use-toast';
 import { ImageCarousel } from '@/components/Booking/ImageCarousel';
 import { DISH_IMAGES, PRINCE_PALACE_LOGO } from '@/lib/dishImages';
+import { sendCancellationNotifications } from '@/lib/cancellationNotifications';
 
 const princePalaceLogo = PRINCE_PALACE_LOGO;
 const dishImages = DISH_IMAGES;
@@ -29,6 +30,7 @@ export default function CancelReservationPage() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [notificationsComplete, setNotificationsComplete] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -73,36 +75,14 @@ export default function CancelReservationPage() {
 
       const formattedDate = formatDate(reservation.reservation_date);
 
-      // Send cancellation email
-      {
-        await supabase.functions.invoke('send-reservation-confirmation', {
-          body: {
-            customerName: reservation.customer_name,
-            customerEmail: reservation.customer_email,
-            restaurantName: 'Prince Palace',
-            reservationDate: formattedDate,
-            reservationTime: reservation.reservation_time,
-            guestsCount: reservation.guests_count,
-            customerPhone: reservation.customer_phone,
-            modificationToken: token,
-            type: 'cancellation',
-          }
+      const notified = await sendCancellationNotifications(
+        (name, options) => supabase.functions.invoke(name, options), {
+          customerName: reservation.customer_name, customerPhone: reservation.customer_phone,
+          customerEmail: reservation.customer_email, restaurantName: 'Prince Palace',
+          reservationDate: formattedDate, reservationTime: reservation.reservation_time,
+          guestsCount: reservation.guests_count, modificationToken: token,
         });
-      }
-
-      // Send cancellation SMS
-      await supabase.functions.invoke('send-reservation-sms', {
-        body: {
-          customerName: reservation.customer_name,
-          customerPhone: reservation.customer_phone,
-          restaurantName: 'Prince Palace',
-          reservationDate: formattedDate,
-          reservationTime: reservation.reservation_time,
-          guestsCount: reservation.guests_count,
-          type: 'cancellation',
-          modificationToken: token,
-        }
-      });
+      setNotificationsComplete(notified);
 
       setSuccess(true);
     } catch (err) {
@@ -153,7 +133,8 @@ export default function CancelReservationPage() {
             </div>
             <h2 className="text-2xl font-playfair font-bold text-foreground mb-2">Réservation annulée</h2>
             <p className="text-muted-foreground">
-              Votre réservation a été annulée. Une confirmation vous a été envoyée.
+              {notificationsComplete ? 'Votre réservation a été annulée. Une confirmation vous a été envoyée.'
+                : "Votre réservation a été annulée, mais une notification n'a pas pu être envoyée. Contactez le restaurant pour le prévenir."}
             </p>
             <p className="text-muted-foreground mt-4 text-sm">
               Pour toute question, contactez-nous au <a href="tel:0159133268" className="text-primary hover:underline">01 59 13 32 68</a>

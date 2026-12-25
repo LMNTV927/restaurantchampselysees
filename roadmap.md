@@ -65,7 +65,7 @@
 - [x] Vérifier dans le navigateur avec des appareils réglés sur d'autres fuseaux.
 
 # Sécurité des annulations
-- [ ] Historique fiable et origine des changements de statut.
-- [ ] Confirmation dashboard et notifications cochées par défaut.
-- [ ] Copie restaurant même sans e-mail client ; retrait Google Agenda.
-- [ ] Export des annulations à venir, tests et vérification à l'écran.
+- [x] Historique fiable et origine des changements de statut, confidentialité vérifiée sur une réservation fictive.
+- [x] Confirmation dashboard et notifications cochées par défaut, vérifiées ordinateur/téléphone sans envoi réel.
+- [x] Copie restaurant même sans e-mail client ; retrait de l'appel Google Agenda.
+- [x] Export de 137 annulations à venir, tests et vérification à l'écran ; aucune réservation réelle rétablie.

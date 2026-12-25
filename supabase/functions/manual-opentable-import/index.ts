@@ -27,10 +27,10 @@ serve(async (req) => {
     const supabaseAdmin = createClient(
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-      { global: { headers: { Authorization: authHeader } }, auth: { persistSession: false } },
+      { auth: { persistSession: false } },
     );
 
-    const { data: userData, error: userError } = await supabaseAdmin.auth.getUser();
+    const { data: userData, error: userError } = await supabaseAdmin.auth.getUser(authHeader.replace(/^Bearer\s+/i, ""));
     if (userError || !userData.user) return json({ error: "unauthorized" }, 401);
 
     const { data: isAdmin, error: roleError } = await supabaseAdmin.rpc("has_role", {
@@ -82,7 +82,10 @@ serve(async (req) => {
     };
 
     if (existing) {
-      const { error } = await supabaseAdmin.from("reservations").update(record).eq("id", existing.id);
+      const { status, ...details } = record;
+      const { error: statusError } = await supabaseAdmin.rpc("set_reservation_status", { _reservation_id: existing.id, _status: status, _origin: "OpenTable" });
+      if (statusError) return json({ error: statusError.message }, 500);
+      const { error } = await supabaseAdmin.from("reservations").update(details).eq("id", existing.id);
       if (error) return json({ error: error.message }, 500);
       return json({ ok: true, action: "updated", externalId, parsed });
     }

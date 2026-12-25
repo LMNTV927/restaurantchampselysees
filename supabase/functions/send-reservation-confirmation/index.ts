@@ -4,6 +4,7 @@ import { Resend } from "npm:resend@4.0.0";
 import React from "npm:react@18.3.1";
 import { renderAsync } from "npm:@react-email/components@0.0.22";
 import { ReservationConfirmationEmail } from "./_templates/reservation-confirmation.tsx";
+import { deliverReservationEmail } from "./delivery.ts";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
@@ -81,33 +82,21 @@ const handler = async (req: Request): Promise<Response> => {
 
     const RESTAURANT_EMAIL = "princepalace.champselysees@gmail.com";
 
-    // The restaurant must receive the copy even when no customer email exists.
-    const emailResponse = customerEmail ? await resend.emails.send({
+    const delivery = await deliverReservationEmail(input => resend.emails.send(input), {
       from: `${brandName} <confirmation@restaurantchampselysees.fr>`,
-      to: [customerEmail],
+      customerEmail,
+      restaurantEmail: RESTAURANT_EMAIL,
+      customerName,
       subject,
       html,
-    }) : null;
-
-    console.log("Email sent to customer:", emailResponse);
-
-    // Send copy to restaurant
-    const restaurantCopy = await resend.emails.send({
-      from: `${brandName} <confirmation@restaurantchampselysees.fr>`,
-      to: [RESTAURANT_EMAIL],
-      subject: `[Copie] ${subject} - ${customerName}`,
-      html,
     });
-
-    console.log("Email copy sent to restaurant:", restaurantCopy);
-
-    if (emailResponse?.error || restaurantCopy.error) {
+    if (!delivery.success) {
       return new Response(JSON.stringify({ success: false, error: "Une notification e-mail n'a pas pu être envoyée" }), {
         status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    return new Response(JSON.stringify({ success: true, data: emailResponse }), {
+    return new Response(JSON.stringify({ success: true, data: delivery.customer }), {
       status: 200,
       headers: { "Content-Type": "application/json", ...corsHeaders },
     });
