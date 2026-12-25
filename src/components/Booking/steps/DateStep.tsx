@@ -52,7 +52,7 @@ export function DateStep({ data, onUpdate }: DateStepProps) {
       </div>
 
       <p className="mt-4 text-sm text-muted-foreground">
-        Les réservations des 24 et 31 décembre 2026 sont closes.
+        Les réservations des 24, 25 et 31 décembre 2026 sont closes.
       </p>
     </div>
   );

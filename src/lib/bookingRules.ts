@@ -35,7 +35,7 @@ export const NEW_YEARS_EVE_2026 = '2026-12-31';
 export { closedDateMessage, isClosedDateMoveBlocked } from '../../supabase/functions/_shared/bookingRules';
 
 export function isOnlineBookingClosed(date: Date | null): boolean {
-  return !!date && date.getFullYear() === 2026 && date.getMonth() === 11 && [24, 31].includes(date.getDate());
+  return !!date && date.getFullYear() === 2026 && date.getMonth() === 11 && [24, 25, 31].includes(date.getDate());
 }
 
 export function isNewYearsEve2026(date: Date | null): boolean {
