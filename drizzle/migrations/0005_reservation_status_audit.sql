@@ -1,0 +1,13 @@
+CREATE TABLE public.reservation_status_events (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), reservation_id uuid NOT NULL REFERENCES public.reservations(id) ON DELETE CASCADE, old_status text, new_status text NOT NULL, actor_id uuid, actor_name text, origin text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.reservation_status_events TO authenticated;
+GRANT ALL ON public.reservation_status_events TO service_role;
+ALTER TABLE public.reservation_status_events ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Staff read status history" ON public.reservation_status_events FOR SELECT TO authenticated USING ((select public.is_staff((select auth.uid()))));
+CREATE INDEX reservation_status_events_reservation_idx ON public.reservation_status_events(reservation_id, created_at DESC, id);
+CREATE INDEX reservation_status_events_actor_idx ON public.reservation_status_events(actor_id);
+CREATE FUNCTION public.audit_reservation_status() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF OLD.status IS NOT DISTINCT FROM NEW.status THEN RETURN NEW; END IF; INSERT INTO public.reservation_status_events(reservation_id,old_status,new_status,actor_id,actor_name,origin) VALUES(NEW.id,OLD.status,NEW.status,auth.uid(),(SELECT full_name FROM public.profiles WHERE id=auth.uid()),CASE WHEN auth.uid() IS NOT NULL THEN 'dashboard' ELSE coalesce(nullif(current_setting('app.reservation_status_origin',true),''),'automatique') END); RETURN NEW; END $$;
+CREATE TRIGGER reservation_status_audit AFTER UPDATE OF status ON public.reservations FOR EACH ROW EXECUTE FUNCTION public.audit_reservation_status();
+CREATE FUNCTION public.set_reservation_status(_reservation_id uuid, _status text, _origin text) RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ DECLARE n integer; BEGIN IF _status NOT IN ('confirmed','cancelled','show','no_show') OR _origin NOT IN ('lien client','OpenTable','TheFork') THEN RAISE EXCEPTION 'Invalid status or origin'; END IF; PERFORM set_config('app.reservation_status_origin',_origin,true); UPDATE public.reservations SET status=_status WHERE id=_reservation_id AND status IS DISTINCT FROM _status; GET DIAGNOSTICS n=ROW_COUNT; RETURN n>0; END $$;
+REVOKE ALL ON FUNCTION public.set_reservation_status(uuid,text,text) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.set_reservation_status(uuid,text,text) TO service_role;
+REVOKE ALL ON FUNCTION public.audit_reservation_status() FROM PUBLIC,anon,authenticated;

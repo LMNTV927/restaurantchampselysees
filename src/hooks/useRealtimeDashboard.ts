@@ -4,7 +4,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { fetchAllRows } from '@/lib/fetchAllRows';
 import { getTodayInParis, getDaysAgoInParis, getTimeAgoInParis, getCurrentMonthInParis } from '@/lib/dateUtils';
 import { useYahooOpenTableAutoSync } from './useYahooOpenTableAutoSync';
-import { useGoogleCalendarAutoSync } from './useGoogleCalendarAutoSync';
 
 export interface DashboardKPIs {
   reservations: number;
@@ -163,9 +162,6 @@ const fetchDashboardData = async (): Promise<DashboardData> => {
 
 export function useRealtimeDashboard() {
   const queryClient = useQueryClient();
-
-  // Google Agenda auto-sync (every 5 min, no manual action needed)
-  useGoogleCalendarAutoSync();
 
   // Yahoo OpenTable auto-sync (every 5 min) — relevé des confirmations OpenTable dans la boîte Yahoo
   useYahooOpenTableAutoSync();

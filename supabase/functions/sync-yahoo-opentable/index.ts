@@ -115,7 +115,7 @@ serve(async (req) => {
           if (existing) {
             // Never overwrite manual edits: only apply a cancellation.
             if (!parsed.cancelled || ["cancelled", "show", "no_show"].includes(existing.status ?? "")) { skipped += 1; continue; }
-            const { error } = await supabaseAdmin.from("reservations").update({ status: "cancelled" }).eq("id", existing.id);
+            const { error } = await supabaseAdmin.rpc("set_reservation_status", { _reservation_id: existing.id, _status: "cancelled", _origin: "TheFork" });
             if (error) { console.error("thefork update", error.message); skipped += 1; continue; }
             updated += 1;
           } else {
@@ -198,11 +198,8 @@ serve(async (req) => {
           skipped += 1;
           continue;
         }
-        const patch = { status: "cancelled" };
         const { error } = await supabaseAdmin
-          .from("reservations")
-          .update(patch)
-          .eq("id", existing.id);
+          .rpc("set_reservation_status", { _reservation_id: existing.id, _status: "cancelled", _origin: "OpenTable" });
         if (error) {
           console.error("update error", error.message);
           skipped += 1;

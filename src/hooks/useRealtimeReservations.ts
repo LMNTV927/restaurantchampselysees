@@ -155,6 +155,7 @@ export function useRealtimeReservations() {
     const { error } = await supabase.from('reservations').update({ status: newStatus }).eq('id', reservationId);
     if (error) throw error;
     queryClient.invalidateQueries({ queryKey: ['reservations'] });
+    queryClient.invalidateQueries({ queryKey: ['reservation-status-history', reservationId] });
   };
 
   const updateReservationNotes = async (reservationId: string, notes: string) => {

@@ -81,13 +81,13 @@ const handler = async (req: Request): Promise<Response> => {
 
     const RESTAURANT_EMAIL = "princepalace.champselysees@gmail.com";
 
-    // Send to customer
-    const emailResponse = await resend.emails.send({
+    // The restaurant must receive the copy even when no customer email exists.
+    const emailResponse = customerEmail ? await resend.emails.send({
       from: `${brandName} <confirmation@restaurantchampselysees.fr>`,
       to: [customerEmail],
       subject,
       html,
-    });
+    }) : null;
 
     console.log("Email sent to customer:", emailResponse);
 
@@ -100,6 +100,12 @@ const handler = async (req: Request): Promise<Response> => {
     });
 
     console.log("Email copy sent to restaurant:", restaurantCopy);
+
+    if (emailResponse?.error || restaurantCopy.error) {
+      return new Response(JSON.stringify({ success: false, error: "Une notification e-mail n'a pas pu être envoyée" }), {
+        status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     return new Response(JSON.stringify({ success: true, data: emailResponse }), {
       status: 200,

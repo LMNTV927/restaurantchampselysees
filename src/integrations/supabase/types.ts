@@ -158,6 +158,48 @@ export type Database = {
         }
         Relationships: []
       }
+      reservation_status_events: {
+        Row: {
+          actor_id: string | null
+          actor_name: string | null
+          created_at: string
+          id: string
+          new_status: string
+          old_status: string | null
+          origin: string
+          reservation_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string | null
+          actor_name?: string | null
+          created_at?: string
+          id?: string
+          new_status: string
+          old_status?: string | null
+          origin: string
+          reservation_id: string
+        }
+        Update: {
+          actor_id?: string | null
+          actor_name?: string | null
+          created_at?: string
+          id?: string
+          new_status?: string
+          old_status?: string | null
+          origin?: string
+          reservation_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reservation_status_events_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: false
+            referencedRelation: "reservations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reservations: {
         Row: {
           allergies: string | null
@@ -314,6 +356,10 @@ export type Database = {
       purge_past_allergies: {
         Args: Record<PropertyKey, never>
         Returns: number
+      }
+      set_reservation_status: {
+        Args: { _origin: string; _reservation_id: string; _status: string }
+        Returns: boolean
       }
     }
     Enums: {

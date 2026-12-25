@@ -74,7 +74,7 @@ export default function CancelReservationPage() {
       const formattedDate = formatDate(reservation.reservation_date);
 
       // Send cancellation email
-      if (reservation.customer_email) {
+      {
         await supabase.functions.invoke('send-reservation-confirmation', {
           body: {
             customerName: reservation.customer_name,

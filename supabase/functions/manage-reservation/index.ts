@@ -45,9 +45,7 @@ Deno.serve(async (req) => {
 
     if (action === "cancel") {
       const { error } = await supabase
-        .from("reservations")
-        .update({ status: "cancelled" })
-        .eq("modification_token", token);
+        .rpc("set_reservation_status", { _reservation_id: reservation.id, _status: "cancelled", _origin: "lien client" });
       if (error) return json({ error: "Annulation impossible" }, 500);
       return json({ reservation: { ...reservation, status: "cancelled" } });
     }

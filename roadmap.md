@@ -63,3 +63,9 @@
 - [x] Refus serveur des dates passées ; année correcte des e-mails OpenTable sans année.
 - [x] Corriger les quatre réservations OpenTable de janvier ; liste des réservations à contrôler.
 - [x] Vérifier dans le navigateur avec des appareils réglés sur d'autres fuseaux.
+
+# Sécurité des annulations
+- [ ] Historique fiable et origine des changements de statut.
+- [ ] Confirmation dashboard et notifications cochées par défaut.
+- [ ] Copie restaurant même sans e-mail client ; retrait Google Agenda.
+- [ ] Export des annulations à venir, tests et vérification à l'écran.

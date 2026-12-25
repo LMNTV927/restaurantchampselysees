@@ -151,8 +151,7 @@ serve(async (req) => {
       if (!parsed.cancelled || ["cancelled", "show", "no_show"].includes(existing.status ?? "")) {
         return json({ ok: true, action: "kept", externalId, notesKept: 1 });
       }
-      const updateRecord = { status: "cancelled" };
-      const { error } = await supabase.from("reservations").update(updateRecord).eq("id", existing.id);
+      const { error } = await supabase.rpc("set_reservation_status", { _reservation_id: existing.id, _status: "cancelled", _origin: "OpenTable" });
       if (error) return json({ error: error.message }, 500);
       return json({ ok: true, action: "updated", externalId, notesKept: 1 });
     }
