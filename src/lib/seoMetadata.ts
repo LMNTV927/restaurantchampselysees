@@ -152,6 +152,10 @@ export const PAGE_METADATA: Record<string, PageMetadata> = {
     title: "Cérémonie de parrainage d'école à Paris 8 | Prince Palace",
     description: "Cérémonie de parrainage d'une promotion à Paris 8 : binômes parrain-filleul, tables brassées, horaires calés sur les cours et devis détaillé pour l'école.",
   },
+  "/diner-voeux-entreprise-paris": {
+    title: "Dîner des vœux d'entreprise à Paris 8 | Prince Palace",
+    description: "Dîner des vœux d'entreprise en janvier à Paris 8 : chiffres de l'année clos, format de parole, déroulé de 18h30 à minuit et devis société ou CSE.",
+  },
   "/restaurant": {
     title: "Restaurant lounge Champs-Élysées | Prince Palace Paris 8",
     description: "Dînez tard dans un restaurant lounge des Champs-Élysées : cuisine généreuse, ambiance feutrée et service soigné. Réservez votre table à Paris 8 en ligne.",

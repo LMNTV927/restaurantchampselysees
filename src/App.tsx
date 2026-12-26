@@ -46,6 +46,7 @@ import InaugurationLocaux from "./pages/site/InaugurationLocaux";
 import SoireeAlumni from "./pages/site/SoireeAlumni";
 import DinerAssociationProfessionnelle from "./pages/site/DinerAssociationProfessionnelle";
 import CeremonieParrainageEcole from "./pages/site/CeremonieParrainageEcole";
+import DinerVoeuxEntreprise from "./pages/site/DinerVoeuxEntreprise";
 import Restaurant from "./pages/site/Restaurant";
 import Galerie from "./pages/site/Galerie";
 import Avis from "./pages/site/Avis";
@@ -151,6 +152,7 @@ export const routes: RouteRecord[] = [
           { path: "/soiree-alumni-anciens-eleves-paris", element: <SoireeAlumni /> },
           { path: "/diner-association-professionnelle-paris", element: <DinerAssociationProfessionnelle /> },
           { path: "/ceremonie-parrainage-ecole-paris", element: <CeremonieParrainageEcole /> },
+          { path: "/diner-voeux-entreprise-paris", element: <DinerVoeuxEntreprise /> },
           { path: "/restaurant", element: <Restaurant /> },
           { path: "/galerie", element: <Galerie /> },
           { path: "/avis", element: <Avis /> },

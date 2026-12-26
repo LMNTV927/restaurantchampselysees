@@ -45,6 +45,7 @@ export const PUBLIC_PAGES: PublicPageRoute[] = [
   { path: "/soiree-alumni-anciens-eleves-paris", source: "src/pages/site/SoireeAlumni.tsx", changefreq: "monthly", priority: "0.8" },
   { path: "/diner-association-professionnelle-paris", source: "src/pages/site/DinerAssociationProfessionnelle.tsx", changefreq: "monthly", priority: "0.8" },
   { path: "/ceremonie-parrainage-ecole-paris", source: "src/pages/site/CeremonieParrainageEcole.tsx", changefreq: "monthly", priority: "0.8" },
+  { path: "/diner-voeux-entreprise-paris", source: "src/pages/site/DinerVoeuxEntreprise.tsx", changefreq: "monthly", priority: "0.8" },
   { path: "/restaurant", source: "src/pages/site/Restaurant.tsx", changefreq: "monthly", priority: "0.8" },
   { path: "/galerie", source: "src/pages/site/Galerie.tsx", changefreq: "monthly", priority: "0.6" },
   { path: "/avis", source: "src/pages/site/Avis.tsx", changefreq: "monthly", priority: "0.6" },
